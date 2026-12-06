@@ -4770,6 +4770,198 @@ body.chrome-off #col-filter-bar { display: none !important; }
 }
 .share-danger { color: #E24B4A; }
 .sb-shared { font-size: 11px; margin-left: 4px; opacity: .7; }
+
+/* ── Plate: worlds, Now, musts, close the day ─────────────────────────── */
+/* No red anywhere for missed work: it rolls forward instead. */
+.tl-due.overdue, .dtop-chip.set.overdue { color: var(--text-2); font-weight: 400; }
+.task-due.due-overdue, [data-theme="dark"] .task-due.due-overdue { background: var(--surface2); color: var(--text-2); }
+
+.wd-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--w); flex-shrink: 0; display: inline-block; }
+#world-switch {
+  display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 2px;
+  margin: 4px 7px 6px; padding: 2px; border-radius: 8px;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.ws-btn {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  height: 24px; padding: 0 3px; border: none; border-radius: 6px; background: none;
+  font: inherit; font-size: 11px; font-weight: 500; color: var(--text-2);
+  cursor: pointer; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+}
+.ws-btn:hover { color: var(--text); }
+.ws-btn.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+/* The picked world wears its colour as a short bar under the label. */
+.ws-btn[style*="--w"] { position: relative; }
+.ws-btn.on[style*="--w"]::after {
+  content: ""; position: absolute; left: 30%; right: 30%; bottom: 2px;
+  height: 2px; border-radius: 1px; background: var(--w);
+}
+[data-theme="dark"] .ws-btn.on { background: color-mix(in srgb, var(--text) 16%, transparent); }
+.sb-world {
+  display: flex; align-items: center; gap: 7px; list-style: none;
+  margin: 9px 7px 2px; padding: 2px 8px;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--text-3); cursor: pointer; user-select: none;
+}
+.sb-world:first-child { margin-top: 2px; }
+.sb-world:hover { color: var(--text-2); }
+/* In All, a row's list chip carries its world's colour. */
+.tl-row[style*="--w"] .tl-list-chip::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--w); flex-shrink: 0;
+}
+.tl-carried { display: inline-flex; align-items: center; gap: 2px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+.tl-star {
+  width: 26px; height: 26px; margin: -4px -2px; flex-shrink: 0;
+  border: none; background: none; border-radius: 6px; cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-3); opacity: 0; transition: opacity .1s, color .1s;
+}
+.tl-star svg { fill: none; }
+.tl-row:hover .tl-star, .tl-star:focus-visible { opacity: 1; }
+.tl-star:hover { color: #E8A317; }
+.tl-star.on { opacity: 1; color: #E8A317; }
+.tl-star.on svg { fill: currentColor; }
+@media (hover: none) { .tl-star { opacity: .8; } }
+
+.td-top { padding-top: 6px; }
+.now-card {
+  --w: var(--accent);
+  position: relative; overflow: hidden;
+  border-radius: 14px; padding: 16px 18px 16px;
+  background: color-mix(in srgb, var(--w) 9%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--w) 22%, transparent);
+}
+.now-card::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--w);
+}
+.now-card.now-idle, .now-card.now-rest {
+  --w: var(--text-3);
+  background: color-mix(in srgb, var(--text) 4%, var(--surface));
+  border-color: var(--hairline, var(--border));
+}
+.now-card.now-idle::before, .now-card.now-rest::before { display: none; }
+.now-card.now-rest { --w: #6E6AD8; background: color-mix(in srgb, #6E6AD8 8%, var(--surface)); }
+.now-lab {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--text-2);
+}
+.now-title {
+  display: block; width: 100%; text-align: left;
+  margin: 6px 0 12px; padding: 0; border: none; background: none; cursor: pointer;
+  font: inherit; font-size: 22px; font-weight: 650; line-height: 1.22; letter-spacing: -.015em;
+  color: var(--text); overflow-wrap: anywhere; text-wrap: balance;
+}
+div.now-title { cursor: default; }
+button.now-title:hover { color: color-mix(in srgb, var(--w) 70%, var(--text)); }
+.now-sub { font-size: 13px; color: var(--text-2); margin-top: -6px; line-height: 1.45; }
+.now-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.now-btn {
+  height: 32px; padding: 0 13px; border-radius: 16px;
+  display: inline-flex; align-items: center; gap: 6px;
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  border: 1px solid transparent; background: none; color: var(--text);
+}
+.now-btn.solid { background: var(--w); color: #fff; }
+.now-btn.solid:hover { filter: brightness(1.06); }
+.now-btn.ghost { border-color: color-mix(in srgb, var(--w) 35%, var(--hairline, var(--border))); background: var(--surface); }
+.now-btn.ghost:hover { background: color-mix(in srgb, var(--w) 10%, var(--surface)); }
+.now-btn.quiet { color: var(--text-2); font-weight: 500; }
+.now-btn.quiet:hover { color: var(--text); }
+.now-ringsvg { flex-shrink: 0; transform: rotate(-90deg); }
+.now-ring-bg { fill: none; stroke: color-mix(in srgb, var(--w) 18%, transparent); stroke-width: 4; }
+.now-ring-fg { fill: none; stroke: var(--w); stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.now-left { font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; min-width: 44px; }
+
+.td-label {
+  display: flex; align-items: baseline; gap: 7px;
+  padding: 18px 4px 6px;
+  font-size: 15px; font-weight: 600; color: var(--text);
+}
+.td-label-sub { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--text-3); }
+.td-slot {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 8px 8px 4px; min-height: 22px;
+  border-bottom: 1px solid var(--hairline, var(--border));
+  font-size: 14px; color: var(--text-3);
+}
+.td-slot-star { width: 16px; display: flex; justify-content: center; color: color-mix(in srgb, var(--text) 22%, transparent); }
+.td-slot-star svg { fill: none; }
+.td-slot-hint { margin-left: auto; font-size: 12px; }
+
+.td-ask {
+  margin-top: 18px; padding: 12px 14px 6px; border-radius: 12px;
+  background: color-mix(in srgb, var(--text) 4%, var(--surface));
+  border: 1px solid var(--hairline, var(--border));
+}
+.td-ask-head { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.td-ask-row {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 8px 0; border-top: 1px solid var(--hairline, var(--border));
+}
+.td-ask-row:first-of-type { border-top: none; }
+.td-ask-name { flex: 1 1 200px; min-width: 0; font-size: 14px; color: var(--text); overflow-wrap: anywhere; }
+.td-ask-name small { display: block; font-size: 12px; color: var(--text-3); margin-top: 1px; }
+.td-ask-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.td-ask-acts button {
+  height: 28px; padding: 0 10px; border-radius: 14px;
+  border: 1px solid var(--hairline, var(--border)); background: var(--surface);
+  font: inherit; font-size: 12.5px; font-weight: 500; color: var(--text-2); cursor: pointer;
+}
+.td-ask-acts button:hover { color: var(--text); border-color: var(--border-strong); }
+
+.td-close {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  margin: 22px 0 0; padding: 12px 14px; border-radius: 12px;
+  border: 1px dashed var(--hairline, var(--border)); background: none;
+  font: inherit; font-size: 14px; color: var(--text-2); cursor: pointer; text-align: left;
+}
+.td-close small { margin-left: auto; font-size: 12px; color: var(--text-3); }
+.td-close:hover { color: var(--text); background: color-mix(in srgb, var(--text) 4%, transparent); }
+.td-close.late {
+  border-style: solid; border-color: color-mix(in srgb, #6E6AD8 30%, transparent);
+  background: color-mix(in srgb, #6E6AD8 8%, var(--surface)); color: var(--text); font-weight: 600;
+}
+.td-close.late svg { color: #6E6AD8; }
+.td-close.late small { font-weight: 400; }
+
+.cd-modal { max-width: 460px; }
+.cd-hero { display: flex; align-items: center; gap: 16px; margin: -4px 0 6px; }
+.cd-hero svg { transform: rotate(-90deg); flex-shrink: 0; }
+.cd-ring-bg { fill: none; stroke: var(--surface2); stroke-width: 7; }
+.cd-ring-fg { fill: none; stroke: #2DB55D; stroke-width: 7; stroke-linecap: round; }
+.cd-big { font-size: 38px; font-weight: 700; line-height: 1; letter-spacing: -.02em; color: var(--text); }
+.cd-sub { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+.cd-label { font-size: 12px; font-weight: 600; color: var(--text-2); margin: 16px 0 6px; }
+.cd-list { max-height: 34vh; overflow-y: auto; border-top: 1px solid var(--hairline, var(--border)); }
+.cd-row {
+  display: flex; align-items: center; gap: 9px; padding: 7px 0;
+  border-bottom: 1px solid var(--hairline, var(--border));
+}
+.cd-name { flex: 1; min-width: 0; font-size: 14px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd-seg { display: flex; padding: 2px; gap: 2px; border-radius: 7px; background: color-mix(in srgb, var(--text) 6%, transparent); flex-shrink: 0; }
+.cd-seg button {
+  height: 24px; padding: 0 8px; border: none; border-radius: 5px; background: none;
+  font: inherit; font-size: 12px; color: var(--text-2); cursor: pointer;
+}
+.cd-seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.cd-empty { font-size: 13px; color: var(--text-3); padding: 4px 0; }
+#cd-dump {
+  width: 100%; box-sizing: border-box; resize: vertical;
+  font-family: inherit; font-size: 14px; line-height: 1.45; color: var(--text);
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px;
+}
+@media (max-width: 768px) {
+  .now-title { font-size: 20px; }
+  .now-btn { padding: 0 12px; gap: 5px; }
+  .now-acts { gap: 6px; }
+  .td-label-sub { display: none; }
+  .td-slot-hint { display: none; }
+  .td-close small { display: none; }
+  #world-switch { margin: 6px 12px 8px; }
+  .ws-btn { height: 30px; font-size: 13px; }
+}
 </style>
 
 <!-- EditorJS core + block tools (rich-text notes editor) -->
@@ -4865,6 +5057,8 @@ body.chrome-off #col-filter-bar { display: none !important; }
         Time
       </div>
     </div>
+    <!-- Worlds: Studio / Private / Family filter, rendered by renderWorldSwitch() -->
+    <div id="world-switch" role="group" aria-label="World"></div>
     <!-- Smart lists — Today / Next 7 Days (+ Captures when there are any), rendered by renderSmartLists() -->
     <div id="smart-lists"></div>
 
@@ -8070,6 +8264,8 @@ async function pullFromFirebase() {
       renderAll(); setView(currentView);
     }
     setSyncStatus('synced');
+    // Fresh data is in: now it's safe to roll missed work forward.
+    plateReady = true; plateDay = ''; dayTick();
   } catch(e) {
     console.error('Firebase pull error:', e.message);
     setSyncStatus('error', e.message);
@@ -9797,6 +9993,11 @@ function shellMigrate(raw) {
   };
   (raw.tasks || []).forEach(norm);
   (raw.trash || []).forEach(norm);
+  // Plate: every list lives in a world (Studio by default), and the day's
+  // plan always has a musts array — Firebase drops empty ones.
+  (raw.projects || []).forEach(p => { if (!['s','p','f'].includes(p.world)) p.world = 's'; });
+  if (!raw.plan || typeof raw.plan !== 'object') raw.plan = {date: '', musts: [], closed: false};
+  if (!Array.isArray(raw.plan.musts)) raw.plan.musts = [];
   // Lift the cap if the user already has more lists than it allows.
   const used = (raw.projects || []).filter(p => p.id !== '_todos').length;
   if (used > raw.listLimit) raw.listLimit = used;
@@ -10349,6 +10550,8 @@ function scopeTasks() {
   // Closed tasks don't mix in with open ones — they get the Completed section
   // under the list (scopeCompleted), the way the reference lays it out.
   if (taskScope.type !== 'completed') out = out.filter(isOpen);
+  // A list you opened is shown whole; everything else follows the world filter.
+  if (taskScope.type !== 'list' && taskScope.type !== 'lsection') out = out.filter(inWorld);
   return out;
 }
 
@@ -10385,6 +10588,7 @@ function scopeCompleted() {
     case 'all':    out = closed; break;
     default:       out = [];   // Completed and Trash are already the closed views
   }
+  if (type !== 'list' && type !== 'lsection') out = out.filter(inWorld);
   return out.sort((a, b) => closedAt(b) - closedAt(a));
 }
 
@@ -10412,7 +10616,7 @@ function groupKeyFor(t) {
     case 'due': {
       const n = daysFromToday(t.dueDate);
       if (n === null) return {k:'zz-none', label:'No date'};
-      if (n < 0)   return {k:'a-over',  label:'Overdue'};
+      if (n < 0)   return {k:'a-over',  label:'Earlier'};
       if (n === 0) return {k:'b-today', label:'Today'};
       if (n === 1) return {k:'c-tom',   label:'Tomorrow'};
       if (n <= 7)  return {k:'d-week',  label:'Next 7 days'};
@@ -10446,9 +10650,9 @@ function toggleSbGroup(id) {
 
 // ── Sidebar ────────────────────────────────────────────────────────────
 function smartCounts() {
-  const open = state.tasks.filter(isOpen);
+  const open = state.tasks.filter(t => isOpen(t) && inWorld(t));
   return {
-    today: open.filter(t => { const n = daysFromToday(t.dueDate); return n !== null && n <= 0; }).length,
+    today: open.filter(t => { const n = daysFromToday(t.dueDate); return isMust(t.id) || (n !== null && n <= 0); }).length,
     next7: open.filter(t => { const n = daysFromToday(t.dueDate); return n !== null && n <= 7; }).length,
   };
 }
@@ -10500,7 +10704,23 @@ function renderListsGroup() {
   const grp = document.getElementById('grp-lists');
   if (grp) grp.classList.toggle('collapsed', UI.sbCollapsed.has('lists'));
 
-  state.projects.forEach(p => {
+  // One world shows only its lists; All groups them under their worlds once
+  // more than one world is in use.
+  const shown = state.projects.filter(p => !UI.world || listWorld(p.id) === UI.world);
+  const worldsUsed = new Set(shown.map(p => listWorld(p.id)));
+  const ordered = UI.world || worldsUsed.size < 2 ? shown
+    : WORLDS.flatMap(w => shown.filter(p => listWorld(p.id) === w.id));
+  let lastWorld = null;
+  ordered.forEach(p => {
+    if (!UI.world && worldsUsed.size > 1 && listWorld(p.id) !== lastWorld) {
+      lastWorld = listWorld(p.id);
+      const w = worldInfo(lastWorld);
+      const h = document.createElement('li');
+      h.className = 'sb-world';
+      h.innerHTML = `<span class="wd-dot" style="--w:${w.color}"></span>${esc(w.name)}`;
+      h.onclick = () => setWorld(w.id);
+      ul.appendChild(h);
+    }
     const count = state.tasks.filter(t => t.pid === p.id && isOpen(t)).length;
     const active = currentView === 'tasks' && taskScope.type === 'list' && taskScope.id === p.id;
     const li = document.createElement('li');
@@ -10681,6 +10901,7 @@ function renameTag(tag) {
 }
 
 function renderSidebar() {
+  renderWorldSwitch();
   renderSmartLists();
   renderListsGroup();
   renderFiltersGroup();
@@ -10926,11 +11147,30 @@ function renderTaskList() {
   const box = document.getElementById('tasks-list');
   if (!box) return;
   swipeOpenRow = null;
-  const rows = sortTasks(scopeTasks());
-  const closed = UI.hideCompleted ? [] : scopeCompleted();
+  let rows = sortTasks(scopeTasks());
+  let closed = UI.hideCompleted ? [] : scopeCompleted();
   box.innerHTML = '';
 
+  // Today leads with the Now card and the musts; the rest sits under them.
+  const isToday = taskScope.type === 'today';
+  if (isToday) {
+    rows = rows.filter(t => !isMust(t.id));
+    closed = closed.filter(t => !isMust(t.id));
+    box.appendChild(renderTodayTop(rows));
+    if (rows.length && !dayClosed()) {
+      const h = document.createElement('div');
+      h.className = 'td-label';
+      h.innerHTML = `Also today <span class="tl-group-count">${rows.length}</span><span class="td-label-sub">If there’s time.</span>`;
+      box.appendChild(h);
+    }
+  }
+
   const secs = taskScope.type === 'list' && UI.group === 'none' ? listSections(taskScope.id) : [];
+  if (isToday && (!rows.length || dayClosed())) {
+    if (closed.length) box.appendChild(completedGroup(closed));
+    if (!dayClosed()) box.appendChild(closeDayRow());
+    return;
+  }
   if (!rows.length && !closed.length && !secs.length) {
     const msg = {
       today: ['🌤️', 'Nothing due today.'],
@@ -10968,6 +11208,7 @@ function renderTaskList() {
     });
   }
   if (closed.length) box.appendChild(completedGroup(closed));
+  if (isToday) box.appendChild(closeDayRow());
 }
 
 function taskRow(t) {
@@ -10985,7 +11226,11 @@ function taskRow(t) {
   if (prog) meta.push(`<span class="tl-sub">☑ ${prog}</span>`);
   if ((t.notes || '').trim())
     meta.push(`<span class="tl-note" title="Has a description"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><rect x="1.4" y="1.4" width="11.2" height="11.2" rx="2.6" stroke="currentColor" stroke-width="1.2"/><path d="M4 5h6M4 7.4h6M4 9.8h3.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></span>`);
-  if (t.dueDate) meta.push(`<span class="tl-due ${dueClass(t.dueDate)}">${t.repeat ? DP_ICON.repeatSm : ''}${esc(rowWhenLabel(t))}</span>`);
+  // In Today every row is today's, so its date would only repeat the title.
+  if (t.dueDate && !(taskScope.type === 'today' && daysFromToday(t.dueDate) === 0 && !t.repeat))
+    meta.push(`<span class="tl-due ${dueClass(t.dueDate)}">${t.repeat ? DP_ICON.repeatSm : ''}${esc(rowWhenLabel(t))}</span>`);
+  const carried = carriedNote(t);
+  if (carried) meta.push(carried);
   if (inTrash && t.deletedAt) meta.push(`<span>deleted ${esc(fmtDue(isoDay(new Date(t.deletedAt))))}</span>`);
   // Owners sit on the name's line, not in meta — on a phone meta wraps to
   // a second line, and a row whose only detail is its owner stays one line.
@@ -11007,7 +11252,11 @@ function taskRow(t) {
     ${meta.length ? `<div class="tl-meta">${meta.join('')}</div>` : ''}
     ${owners.length ? `<span class="tl-owners">${owners.map(personPill).join('')}</span>` : ''}
     ${t.priority ? flagSVG(prioColor(t.priority)) : ''}
+    ${!inTrash && (isMust(t.id) || (taskScope.type === 'today' && isOpen(t)))
+      ? `<button type="button" class="tl-star${isMust(t.id) ? ' on' : ''}" aria-label="${isMust(t.id) ? 'Remove from musts' : 'Make it a must'}" data-tip="${isMust(t.id) ? 'Remove from musts' : 'Make it a must'}">${STAR_SVG}</button>` : ''}
     ${inTrash ? '<button class="tl-restore">Restore</button>' : ''}`;
+  row.querySelector('.tl-star')?.addEventListener('click', e => { e.stopPropagation(); toggleMust(t.id); });
+  if (UI.world === '' && !inTrash) row.style.setProperty('--w', worldInfo(taskWorld(t)).color);
 
   if (inTrash) {
     row.querySelector('.tl-check').onclick = e => { e.stopPropagation(); restoreTask(t.id); };
@@ -11276,8 +11525,14 @@ function parseQuickAdd(text) {
 function defaultPidForScope() {
   if (taskScope.type === 'list') return taskScope.id;
   if (taskScope.type === 'lsection') return taskScope.pid;
-  if (filterProject) return filterProject;
-  return '_todos';
+  // With a world picked, a new task lands in a list of that world — never in
+  // one the filter would hide the moment it's added.
+  const pick = filterProject || '_todos';
+  if (UI.world && listWorld(pick) !== UI.world) {
+    const p = state.projects.find(p => listWorld(p.id) === UI.world);
+    if (p) return p.id;
+  }
+  return pick;
 }
 function defaultDueForScope() {
   if (taskScope.type === 'today') return todayISO();
@@ -13084,7 +13339,10 @@ function openListMenu(anchor) {
     {label:'Edit list…', icon:'✏️', fn: () => openProjectModal(lid)},
     {label:'New folder…', icon:'📁', fn: () => addSection(lid)},
     {label:'Import tasks…', icon:'📥', fn: () => openImportModal(lid)},
+    {sep:true},
+    ...worldMenuItems(lid),
   );
+  if (taskScope.type === 'today') items.splice(2, 0, {label:'Close the day…', icon:'☾', fn: () => openCloseDay()});
   if (lid && lid !== '_todos') items.push({label:'Delete list', danger:true, fn: () => deleteListWithTasks(lid)});
   if (taskScope.type === 'trash') items.push({sep:true}, {label:'Empty trash', danger:true, fn: emptyTrash});
   items.push(
@@ -13102,6 +13360,7 @@ function openTaskMenu(evt, id, anchor) {
   const set = (k, v) => { t[k] = v; t.updatedAt = Date.now(); save(); renderAll(); };
   showPop(anchor || evt, [
     {label: isDone(t) ? 'Mark not done' : 'Mark done', icon:'✓', fn: () => toggleDone(id)},
+    {label: isMust(id) ? 'Remove from today’s musts' : 'Make it a must today', icon:'★', fn: () => toggleMust(id)},
     {sep:true},
     {label:'Due today',    icon:'📅', fn: () => set('dueDate', todayISO())},
     {label:'Due tomorrow', icon:'🌅', fn: () => set('dueDate', isoDay(new Date(Date.now() + 86400000)))},
@@ -13129,6 +13388,8 @@ function openListRowMenu(evt, pid) {
     {label: ownersLabel(listOwners(pid)), icon:'👤', fn: () => pickListOwners(evt.currentTarget || evt.target, pid)},
     {label:'New folder…', icon:'📁', fn: () => addSection(pid)},
     {label:'Import tasks…', icon:'📥', fn: () => openImportModal(pid)},
+    {sep:true},
+    ...worldMenuItems(pid),
   ];
   if (pid !== '_todos') items.push({sep:true}, {label:'Delete list', danger:true, fn: () => deleteListWithTasks(pid)});
   showPop(evt.currentTarget || evt, items);
@@ -13170,9 +13431,9 @@ function openNotifications(anchor) {
       const over = (daysFromToday(t.dueDate) ?? 0) < 0;
       const row = document.createElement('div');
       row.className = 'pop-note';
-      row.innerHTML = `<span class="pop-note-dot" style="background:${over ? '#E24B4A' : 'var(--accent)'}"></span>
+      row.innerHTML = `<span class="pop-note-dot" style="background:var(--accent)"></span>
         <span><span class="pop-note-name">${esc(t.name)}</span>
-        <span class="pop-note-sub">${over ? 'Overdue · ' : 'Due today · '}${listEmoji(t.pid)} ${esc(listName(t.pid))}</span></span>`;
+        <span class="pop-note-sub">${over ? 'From ' + esc(fmtDue(t.dueDate)) + ' · ' : 'Today · '}${listEmoji(t.pid)} ${esc(listName(t.pid))}</span></span>`;
       row.onclick = () => { closePops(); openScope({type:'today'}); setTimeout(() => openDetail(t.id), 40); };
       pop.appendChild(row);
     });
@@ -13389,7 +13650,7 @@ function saveProject() {
   } else {
     const name = document.getElementById('proj-name-input').value.trim();
     if (!name) return;
-    const p = {id: uid(), name, color: selectedColor, emoji: draftListEmoji, focused};
+    const p = {id: uid(), name, color: selectedColor, emoji: draftListEmoji, focused, world: UI.world || 's'};
     state.projects.push(p);
     save(); closeProjectModal(); openScope({type:'list', id: p.id});
     return;
@@ -13585,6 +13846,341 @@ function wireShell() {
   }
 }
 
+/* ── Plate: worlds, the day's plan, carry-over, closing the day ─────────
+   Built for an ADHD brain: one life in three worlds, one thing at a time
+   on the Now card, at most three musts a day, and nothing ever "overdue" —
+   missed work rolls forward quietly, and after the third roll the app asks
+   once what to do with it. The evening ritual closes the day.
+
+   Synced shape: `world` on each list ('s' | 'p' | 'f'); `state.plan` =
+   {date, musts:[task ids], closed}; on tasks `rolls` (times carried over),
+   `rolledOn` (the day of the last roll, so two devices rolling the same
+   morning count it once) and `dueOrig` (the date first missed). The world
+   filter is a per-device view pref, like sort and group. */
+const WORLDS = [
+  {id:'s', name:'Studio',  color:'#5E5CE6'},
+  {id:'p', name:'Private', color:'#F29A0F'},
+  {id:'f', name:'Family',  color:'#2DB55D'},
+];
+function worldInfo(id) { return WORLDS.find(w => w.id === id) || WORLDS[0]; }
+function listWorld(pid) { const p = getProject(pid); return (p && p.world) || 's'; }
+function taskWorld(t)   { return listWorld(t.pid); }
+UI.world = prefGet('mc_world', '');
+if (!WORLDS.some(w => w.id === UI.world)) UI.world = '';
+function inWorld(t) { return !UI.world || taskWorld(t) === UI.world; }
+function setWorld(w) {
+  UI.world = UI.world === w ? '' : w;
+  prefSet('mc_world', UI.world);
+  // A list from another world would sit there unfiltered — go to Today.
+  if (UI.world && taskScope.type === 'list' && listWorld(taskScope.id) !== UI.world) openScope({type:'today'});
+  else renderAll();
+}
+function setListWorld(pid, w) {
+  const p = getProject(pid);
+  if (!p) return;
+  p.world = w; save(); renderAll();
+  showToast(`${p.id === '_todos' ? 'General' : p.name} is in ${worldInfo(w).name} now`);
+}
+function worldMenuItems(pid) {
+  return WORLDS.map(w => ({
+    label: w.name, on: listWorld(pid) === w.id,
+    hint: `<span class="wd-dot" style="--w:${w.color}"></span>`,
+    fn: () => setListWorld(pid, w.id),
+  }));
+}
+
+function renderWorldSwitch() {
+  const el = document.getElementById('world-switch');
+  if (!el) return;
+  const btn = (id, name, color) =>
+    `<button type="button" class="ws-btn${UI.world === id ? ' on' : ''}" data-w="${id}" aria-pressed="${UI.world === id}"${color ? ` style="--w:${color}"` : ''}>${name}</button>`;
+  el.innerHTML = btn('', 'All', '') + WORLDS.map(w => btn(w.id, w.name, w.color)).join('');
+  el.querySelectorAll('.ws-btn').forEach(b => b.onclick = () => setWorld(b.dataset.w));
+}
+
+// ── The day's plan ──
+function planToday() { const p = state.plan; return p && p.date === todayISO() ? p : null; }
+function ensurePlan() {
+  if (!planToday()) state.plan = {date: todayISO(), musts: [], closed: false};
+  if (!Array.isArray(state.plan.musts)) state.plan.musts = [];
+  return state.plan;
+}
+function mustIds() { const p = planToday(); return p ? (p.musts || []).filter(id => getTask(id)) : []; }
+function isMust(id) { return mustIds().includes(id); }
+function dayClosed() { return !!(planToday() && planToday().closed); }
+function toggleMust(id) {
+  const t = getTask(id);
+  if (!t) return;
+  const p = ensurePlan();
+  const live = (p.musts || []).filter(x => getTask(x));
+  if (live.includes(id)) p.musts = live.filter(x => x !== id);
+  else {
+    if (live.length >= 3) { showToast('Three musts already. Finish one or swap it out first.'); return; }
+    p.musts = [...live, id];
+    showToast(live.length === 2 ? 'Three musts. Get these done and the day is a win.' : 'Made it a must');
+  }
+  save(); renderAll();
+}
+
+/* Missed work moves to today instead of turning red. Runs on startup when
+   this device doesn't sync, otherwise only after a fresh pull, so a stale
+   local copy never overwrites newer work from another device. Repeating
+   tasks keep their dates: moving them would shift the whole series. */
+function dayTick() {
+  const today = todayISO();
+  let changed = false;
+  state.tasks.forEach(t => {
+    if (!isOpen(t) || t.repeat || !t.dueDate || t.dueDate >= today) return;
+    if (!t.dueOrig) t.dueOrig = t.dueDate;
+    if (t.rolledOn !== today) { t.rolls = (t.rolls || 0) + 1; t.rolledOn = today; }
+    if (t.startDate && t.startDate > today) t.startDate = '';
+    t.dueDate = today;
+    changed = true;
+  });
+  const p = state.plan;
+  if (!p || p.date !== today) {
+    // Unfinished musts stay musts: they were the day's most important things.
+    const carry = p ? (p.musts || []).filter(id => { const t = getTask(id); return t && isOpen(t); }) : [];
+    state.plan = {date: today, musts: carry, closed: false};
+    changed = true;
+  }
+  plateDay = today;
+  if (changed) { save(); renderAll(); }
+}
+let plateDay = '';
+let plateReady = false;   // set once the first fresh copy of the data is in
+function plateMaybeTick() {
+  if (!plateReady) return;
+  if (plateDay !== todayISO()) dayTick();
+}
+setInterval(() => { plateMaybeTick(); if (currentView === 'tasks' && taskScope.type === 'today' && plateDay !== todayISO()) renderTaskList(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') plateMaybeTick(); });
+
+function carriedNote(t) {
+  const n = t.rolls || 0;
+  if (!n || !isOpen(t)) return '';
+  const was = t.dueOrig ? ' · first planned for ' + fmtDue(t.dueOrig) : '';
+  return `<span class="tl-carried" title="Carried over ${n === 1 ? 'once' : n + ' times'}${esc(was)}"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 6.2a4 4 0 0 1 7-2.6M10 5.8a4 4 0 0 1-7 2.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M9.4 1.6v2.3H7.1M2.6 10.4V8.1h2.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>${n}</span>`;
+}
+
+// ── Focus timer on the Now card (separate from time tracking) ──
+let focus = null;   // {id, end, len}
+let focusTimer = null;
+let nowSkip = [];   // "Not now" — this session only
+function startFocus(id, min) {
+  focus = {id, len: min * 60000, end: Date.now() + min * 60000};
+  clearInterval(focusTimer);
+  focusTimer = setInterval(tickFocus, 1000);
+  renderTaskList();
+}
+function stopFocus() { clearInterval(focusTimer); focusTimer = null; focus = null; }
+function tickFocus() {
+  if (!focus) return;
+  const left = Math.max(0, focus.end - Date.now());
+  const s = Math.round(left / 1000);
+  const lab = document.getElementById('now-left');
+  if (lab) lab.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const ring = document.getElementById('now-ring');
+  if (ring) ring.style.strokeDashoffset = String(113.1 * (1 - left / focus.len));
+  if (left <= 0) {
+    stopFocus();
+    try { navigator.vibrate && navigator.vibrate([30, 60, 30]); } catch (_) {}
+    showToast('Time. Done, or another round?', {duration: 8000});
+    if (currentView === 'tasks') renderTaskList();
+  }
+}
+
+function svgCheck(size, w) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 10 10" fill="none"><path d="M1.6 5.1l2.2 2.2 4.6-4.8" stroke="currentColor" stroke-width="${w || 1.7}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+const STAR_SVG = '<svg width="15" height="15" viewBox="0 0 16 16"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+
+/* The top of Today: the Now card, the three musts, and the one-time
+   question for anything that has been carried over three times. */
+function renderTodayTop(alsoRows) {
+  const wrap = document.createElement('div');
+  wrap.className = 'td-top';
+  const musts = mustIds().map(getTask).filter(Boolean);
+  const openMusts = musts.filter(isOpen);
+  const pool = [...openMusts, ...alsoRows.filter(t => isOpen(t) && !isMust(t.id))];
+  if (pool.length && pool.every(t => nowSkip.includes(t.id))) nowSkip = [];
+  const now = focus && getTask(focus.id) && isOpen(getTask(focus.id))
+    ? getTask(focus.id) : pool.find(t => !nowSkip.includes(t.id));
+
+  // Now card
+  let card;
+  if (dayClosed()) {
+    card = `<div class="now-card now-rest">
+      <div class="now-lab">Evening</div>
+      <div class="now-title">Day closed. Rest.</div>
+      <div class="now-acts"><button type="button" class="now-btn ghost" data-a="reopen">Reopen today</button></div></div>`;
+  } else if (now) {
+    const w = worldInfo(taskWorld(now));
+    const timer = focus && focus.id === now.id;
+    card = `<div class="now-card" style="--w:${w.color}">
+      <div class="now-lab"><span class="wd-dot" style="--w:${w.color}"></span>Now · ${esc(w.name)}${isMust(now.id) ? ' · must' : ''}</div>
+      <button type="button" class="now-title" data-a="open">${esc(now.name)}</button>
+      <div class="now-acts">
+        <button type="button" class="now-btn solid" data-a="done">${svgCheck(12, 2)}Done</button>
+        ${timer
+          ? `<svg class="now-ringsvg" width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" class="now-ring-bg"/><circle id="now-ring" cx="20" cy="20" r="18" class="now-ring-fg" style="stroke-dasharray:113.1;stroke-dashoffset:${113.1 * (1 - Math.max(0, focus.end - Date.now()) / focus.len)}"/></svg>
+             <span class="now-left" id="now-left"></span>
+             <button type="button" class="now-btn ghost" data-a="stop">Stop</button>`
+          : `<button type="button" class="now-btn ghost" data-a="f15">15 min</button>
+             <button type="button" class="now-btn ghost" data-a="f25">25 min</button>
+             ${pool.length > 1 ? '<button type="button" class="now-btn quiet" data-a="skip">Not now</button>' : ''}`}
+      </div></div>`;
+  } else {
+    const allDone = musts.length && !openMusts.length;
+    card = `<div class="now-card now-idle">
+      <div class="now-lab">Now</div>
+      <div class="now-title">${allDone ? 'All musts done. That’s a good day.' : 'Nothing on your plate yet.'}</div>
+      <div class="now-sub">${allDone ? 'Anything else is a bonus. Or stop here.' : 'Star up to three things from your lists to make them today’s musts.'}</div></div>`;
+  }
+  wrap.insertAdjacentHTML('beforeend', card);
+  if (dayClosed()) {
+    wrap.querySelector('[data-a="reopen"]').onclick = () => { ensurePlan().closed = false; save(); renderAll(); };
+    return wrap;   // evening: nothing more to look at tonight
+  }
+
+  // Three musts
+  const doneN = musts.filter(t => !isOpen(t)).length;
+  const head = document.createElement('div');
+  head.className = 'td-label';
+  head.innerHTML = `Musts <span class="tl-group-count">${doneN}/3</span><span class="td-label-sub">Three done and the day is a win.</span>`;
+  wrap.appendChild(head);
+  const box = document.createElement('div');
+  box.className = 'td-musts';
+  musts.forEach(t => box.appendChild(taskRow(t)));
+  for (let i = musts.length; i < 3; i++)
+    box.insertAdjacentHTML('beforeend', `<div class="td-slot"><span class="td-slot-star">${STAR_SVG}</span>Free slot<span class="td-slot-hint">Star a task to put it here</span></div>`);
+  wrap.appendChild(box);
+
+  // Carried over three times or more: ask once.
+  const stuck = state.tasks.filter(t => isOpen(t) && (t.rolls || 0) >= 3 && inWorld(t) && !isMust(t.id));
+  if (stuck.length && !dayClosed()) {
+    const q = document.createElement('div');
+    q.className = 'td-ask';
+    q.innerHTML = `<div class="td-ask-head">These keep moving. Decide once, then forget about them.</div>` +
+      stuck.slice(0, 5).map(t => `<div class="td-ask-row" data-id="${esc(t.id)}">
+        <span class="td-ask-name">${esc(t.name)}<small>carried over ${t.rolls} times${t.dueOrig ? ' · first planned for ' + esc(fmtDue(t.dueOrig)) : ''}</small></span>
+        <span class="td-ask-acts">
+          <button type="button" data-a="keep">Do it today</button>
+          <button type="button" data-a="someday">Someday</button>
+          <button type="button" data-a="drop">Let it go</button>
+        </span></div>`).join('');
+    q.querySelectorAll('.td-ask-row button').forEach(b => b.onclick = () => {
+      const t = getTask(b.closest('.td-ask-row').dataset.id);
+      if (!t) return;
+      if (b.dataset.a === 'drop') { deleteTask(t.id); return; }
+      t.rolls = 0; delete t.dueOrig; delete t.rolledOn;
+      if (b.dataset.a === 'someday') t.dueDate = '';
+      t.updatedAt = Date.now();
+      save(); renderAll();
+      showToast(b.dataset.a === 'someday' ? 'Parked without a date. It stays in its list.' : 'Kept for today');
+    });
+    wrap.appendChild(q);
+  }
+
+  wrap.querySelectorAll('.now-card [data-a]').forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const a = b.dataset.a;
+    if (a === 'open' && now) openDetail(now.id);
+    else if (a === 'done' && now) { if (focus && focus.id === now.id) stopFocus(); toggleDone(now.id); }
+    else if (a === 'f15' && now) startFocus(now.id, 15);
+    else if (a === 'f25' && now) startFocus(now.id, 25);
+    else if (a === 'stop') { stopFocus(); renderTaskList(); }
+    else if (a === 'skip' && now) { nowSkip.push(now.id); renderTaskList(); }
+    else if (a === 'reopen') { ensurePlan().closed = false; save(); renderAll(); }
+  });
+  if (focus) setTimeout(tickFocus, 0);
+  return wrap;
+}
+
+function closeDayRow() {
+  const late = new Date().getHours() >= 16;
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = 'td-close' + (late ? ' late' : '');
+  el.innerHTML = `<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M13.6 10.1A6 6 0 0 1 5.9 2.4a6 6 0 1 0 7.7 7.7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    <span>Close the day</span><small>Roll what’s left to tomorrow, empty your head</small>`;
+  el.onclick = openCloseDay;
+  return el;
+}
+
+// ── Evening: close the day ──
+function openCloseDay() {
+  const today = todayISO();
+  const doneToday = state.tasks.filter(t => isDone(t) && t.completedAt && isoDay(new Date(t.completedAt)) === today);
+  const musts = mustIds().map(getTask).filter(Boolean);
+  const mustsDone = musts.filter(t => !isOpen(t)).length;
+  const open = state.tasks.filter(t => isOpen(t) && !t.repeat && (isMust(t.id) || (t.dueDate && t.dueDate <= today)));
+  const choice = new Map(open.map(t => [t.id, 'tomorrow']));
+  let ov = document.getElementById('close-day-modal');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.className = 'modal-overlay';
+    ov.id = 'close-day-modal';
+    ov.onclick = e => { if (e.target === ov) ov.classList.remove('open'); };
+    document.body.appendChild(ov);
+  }
+  const C = 2 * Math.PI * 26;
+  ov.innerHTML = `
+    <div class="modal cd-modal">
+      <h3>Close the day</h3>
+      <div class="cd-hero">
+        <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" class="cd-ring-bg"/><circle cx="32" cy="32" r="26" class="cd-ring-fg" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - Math.min(3, mustsDone) / 3)}"/></svg>
+        <div><div class="cd-big">${doneToday.length}</div>
+        <div class="cd-sub">${doneToday.length === 1 ? 'thing' : 'things'} done today · ${mustsDone} of ${Math.max(3, musts.length)} musts</div></div>
+      </div>
+      <div class="cd-label">Still open</div>
+      ${open.length ? `<div class="cd-list">${open.map(t => `
+        <div class="cd-row" data-id="${esc(t.id)}">
+          <span class="wd-dot" style="--w:${worldInfo(taskWorld(t)).color}"></span>
+          <span class="cd-name">${esc(t.name)}</span>
+          <span class="cd-seg"><button type="button" data-c="tomorrow" class="on">Tomorrow</button><button type="button" data-c="someday">Someday</button></span>
+        </div>`).join('')}</div>` : '<div class="cd-empty">Nothing open. Clean slate.</div>'}
+      <div class="cd-label">Empty your head</div>
+      <textarea id="cd-dump" rows="4" placeholder="One thought per line. It all lands in Captures, to sort another day."></textarea>
+      <div class="modal-actions">
+        <button class="btn-cancel" data-a="cancel">Not yet</button>
+        <button class="btn-save" data-a="close">Close the day</button>
+      </div>
+    </div>`;
+  ov.classList.add('open');
+  ov.querySelectorAll('.cd-seg button').forEach(b => b.onclick = () => {
+    const row = b.closest('.cd-row');
+    choice.set(row.dataset.id, b.dataset.c);
+    row.querySelectorAll('.cd-seg button').forEach(x => x.classList.toggle('on', x === b));
+  });
+  ov.querySelector('[data-a="cancel"]').onclick = () => ov.classList.remove('open');
+  ov.querySelector('[data-a="close"]').onclick = () => {
+    const tomorrow = addDays(today, 1);
+    const p = ensurePlan();
+    open.forEach(t => {
+      if (choice.get(t.id) === 'someday') {
+        t.dueDate = ''; t.rolls = 0; delete t.dueOrig; delete t.rolledOn;
+        p.musts = (p.musts || []).filter(id => id !== t.id);
+      } else {
+        if (!t.dueOrig && t.dueDate) t.dueOrig = t.dueDate;
+        t.rolls = (t.rolls || 0) + 1; t.rolledOn = tomorrow;
+        if (t.startDate && t.startDate > tomorrow) t.startDate = '';
+        t.dueDate = tomorrow;
+      }
+      t.updatedAt = Date.now();
+    });
+    const lines = (ov.querySelector('#cd-dump').value || '').split('\n').map(s => s.trim()).filter(Boolean);
+    if (!state.inbox) state.inbox = [];
+    lines.forEach((text, i) => state.inbox.unshift({id: uid(), text, createdAt: Date.now() + i}));
+    p.closed = true;
+    stopFocus();
+    save(); renderAll(); updateInboxBadge();
+    ov.classList.remove('open');
+    showToast(lines.length ? `Day closed · ${plural(lines.length, 'thought')} in Captures. Good night.` : 'Day closed. Good night.');
+  };
+  setTimeout(() => ov.querySelector('#cd-dump')?.focus({preventScroll: true}), 80);
+}
+
 // ── Init ──
 applyTheme(localStorage.getItem('elastik_theme') || 'light');
 applyZoom();
@@ -13610,6 +14206,9 @@ if (matchMedia('(max-width: 768px)').matches) {
 try {
   Object.keys(localStorage).filter(k => k.startsWith('mc_asana_')).forEach(k => localStorage.removeItem(k));
 } catch (_) {}
+// Without sync this device's copy is the only one, so roll forward now;
+// with sync it waits for the first pull (pullFromFirebase).
+if (!syncConnected()) { plateReady = true; dayTick(); }
 if (syncConnected()) {
   setSyncStatus('syncing');
   // If the previous session has unsynced edits (pending_sync flag set),
