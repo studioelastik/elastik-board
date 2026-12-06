@@ -4972,7 +4972,35 @@ body.td-mode .td-time { padding: 0 2px 10px; font-size: 13px; }
 .nx-go .ring-fg { stroke: #fff; }
 .nx-go .js-focus-left { font-variant-numeric: tabular-nums; }
 body.td-mode .td-label { padding: 40px 2px 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
-body.td-mode .td-musts .tl-star { display: none; }
+body.td-mode .td-musts .tl-star { opacity: .55; }
+body.td-mode .td-musts .tl-star.on { opacity: 1; }
+body.td-mode .td-musts .tl-row:hover .tl-star { opacity: 1; }
+.tl-today {
+  width: 26px; height: 26px; margin: -4px -2px; flex-shrink: 0; padding: 0;
+  border: none; background: none; border-radius: 6px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-3); opacity: 0; transition: opacity .1s, color .1s;
+}
+.tl-row:hover .tl-today, .tl-today:focus-visible { opacity: 1; }
+.tl-today:hover { color: var(--accent); }
+.tl-today.on { opacity: 1; color: var(--accent); }
+.tl-today.on circle { fill: currentColor; }
+@media (hover: none) { .tl-today { opacity: .7; } }
+.nx-pull {
+  display: flex; align-items: center; gap: 9px; width: 100%;
+  margin: 2px 0 0; padding: 10px 6px; border: none; background: none; border-radius: 8px;
+  font: inherit; font-size: 14px; color: var(--accent); cursor: pointer; text-align: left;
+}
+.nx-pull:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.now-idle .now-acts { margin-top: 16px; }
+.now-idle .now-btn.nx-go { background: var(--accent); color: #fff; }
+.at-search {
+  width: 100%; height: 36px; margin: 0 0 10px; padding: 0 12px; border-radius: 10px;
+  border: 1px solid var(--hairline, var(--border)); background: var(--surface); color: var(--text);
+  font: inherit; font-size: 14px; outline: none;
+}
+.at-search:focus { border-color: var(--accent); }
+.at-empty { padding: 18px 6px; font-size: 13.5px; color: var(--text-3); text-align: center; }
 body.td-mode .td-also { margin-top: 18px; }
 body.td-mode .td-close {
   width: auto; margin: 36px auto 0; padding: 8px 14px; border: none; border-radius: 18px;
@@ -11495,8 +11523,11 @@ function taskRow(t) {
     ${t.priority ? flagSVG(prioColor(t.priority)) : ''}
     ${!inTrash && (isMust(t.id) || isOpen(t))
       ? `<button type="button" class="tl-star${isMust(t.id) ? ' on' : ''}${taskScope.type === 'today' || taskScope.type === 'next' ? '' : ' tl-star-any'}" aria-label="${isMust(t.id) ? 'Remove from musts' : 'Make it a must'}" data-tip="${isMust(t.id) ? 'Remove from musts' : 'Make it a must'}">${STAR_SVG}</button>` : ''}
+    ${!inTrash && isOpen(t) && taskScope.type !== 'next' && taskScope.type !== 'today'
+      ? `<button type="button" class="tl-today${onToday(t) ? ' on' : ''}" aria-label="${onToday(t) ? 'Move to tomorrow' : 'Do it today'}" data-tip="${onToday(t) ? 'On today · move to tomorrow' : 'Do it today'}">${SUN_SVG}</button>` : ''}
     ${inTrash ? '<button class="tl-restore">Restore</button>' : ''}`;
   row.querySelector('.tl-star')?.addEventListener('click', e => { e.stopPropagation(); toggleMust(t.id); });
+  row.querySelector('.tl-today')?.addEventListener('click', e => { e.stopPropagation(); toggleToday(t.id); });
   if (UI.world === '' && !inTrash) row.style.setProperty('--w', worldInfo(taskWorld(t)).color);
 
   if (inTrash) {
@@ -14172,6 +14203,7 @@ function toggleMust(id) {
   else {
     if (live.length >= 3) { showToast('Three musts already. Finish one or swap it out first.'); return; }
     p.musts = [...live, id];
+    if (!onToday(t)) t.dueDate = todayISO();
     showToast(live.length === 2 ? 'Three musts. Get these done and the day is a win.' : 'Made it a must');
   }
   save(); renderAll();
@@ -14299,6 +14331,8 @@ setInterval(() => {
 
 // ── Morning plan ──
 function planNeeded() {
+  // Dating a task today is how it gets onto Next; nothing gates the list.
+  return false;
   if (dayClosed()) return false;
   const p = planToday();
   if (p && p.planned) return false;
@@ -14381,6 +14415,7 @@ function openPlanDay() {
   ov.querySelector('[data-a="start"]').onclick = () => {
     const p = ensurePlan();
     p.musts = [...picked]; p.planned = true;
+    p.musts.forEach(id => { const t = getTask(id); if (t && !onToday(t)) t.dueDate = todayISO(); });
     nowSkip = [];
     save(); ov.classList.remove('open'); renderAll();
     showToast('Day planned. One thing at a time.');
@@ -14500,7 +14535,8 @@ function renderTodayTop() {
     card = `<div class="now-card now-idle">
       <div class="now-lab">Now</div>
       <div class="now-title">${allDone ? 'All musts done. That’s a good day.' : 'Nothing on your plate.'}</div>
-      <div class="now-sub">${allDone ? 'Anything more is a bonus. Or stop here.' : 'Star a task in any list to make it one of today’s musts.'}</div></div>`;
+      <div class="now-sub">${allDone ? 'Anything more is a bonus. Or stop here.' : 'Anything dated today shows up here. Pull something in from your lists.'}</div>
+      ${allDone ? '' : `<div class="now-acts"><button type="button" class="now-btn solid nx-go" data-a="pull">${PLUS_SVG}Add to today</button></div>`}</div>`;
   }
   wrap.insertAdjacentHTML('beforeend', card);
 
@@ -14516,16 +14552,18 @@ function renderTodayTop() {
     else if (a === 'skip' && now) { nowSkip.push(now.id); renderTaskList(); }
     else if (a === 'reopen') { ensurePlan().closed = false; save(); renderAll(); }
     else if (a === 'plan') openPlanDay();
+    else if (a === 'pull') openAddToToday();
     else if (a === 'skipplan') { ensurePlan().planned = true; save(); renderAll(); }
   });
   if (dayClosed() || planNeeded()) return wrap;
 
   // The other musts — the one on Now isn't repeated here.
-  if (!musts.length) return wrap;
-  const doneN = musts.filter(t => !isOpen(t)).length;
-  wrap.querySelector('.td-time').insertAdjacentHTML('afterend', `<div class="nx-progress" aria-label="${doneN} of ${musts.length} musts done">${
-    musts.map(t => `<span class="${!isOpen(t) ? 'on' : t.id === wrap._nowId ? 'cur' : ''}"></span>`).join('')}</div>`);
-  const rest = musts.filter(t => t.id !== wrap._nowId && isOpen(t));
+  if (musts.length) {
+    const doneN = musts.filter(t => !isOpen(t)).length;
+    wrap.querySelector('.td-time').insertAdjacentHTML('afterend', `<div class="nx-progress" aria-label="${doneN} of ${musts.length} musts done">${
+      musts.map(t => `<span class="${!isOpen(t) ? 'on' : t.id === wrap._nowId ? 'cur' : ''}"></span>`).join('')}</div>`);
+  }
+  const rest = nowPool().filter(t => t.id !== wrap._nowId);
   if (rest.length) {
     const head = document.createElement('div');
     head.className = 'td-label';
@@ -14561,9 +14599,106 @@ function renderTodayList(box, rows, closed) {
   const top = renderTodayTop();
   box.appendChild(top);
   if (dayClosed() || planNeeded()) return;
-  const also = rows.filter(t => !isMust(t.id) && t.id !== top._nowId);
-  if (also.length) box.appendChild(alsoGroup(also));
+  if (top._nowId) {
+    const pull = document.createElement('button');
+    pull.type = 'button';
+    pull.className = 'nx-pull';
+    pull.innerHTML = `${PLUS_SVG}<span>Add to today</span>`;
+    pull.onclick = openAddToToday;
+    box.appendChild(pull);
+  }
   box.appendChild(closeDayRow());
+}
+
+/* Pull tasks onto today from anywhere: tapping one dates it today, which is
+   all it takes to land on Next. */
+const PLUS_SVG = '<svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.3v1.6M8 13.1v1.6M1.3 8h1.6M13.1 8h1.6M3.3 3.3l1.1 1.1M11.6 11.6l1.1 1.1M3.3 12.7l1.1-1.1M11.6 4.4l1.1-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+function onToday(t) { return dueOrStartedWithin(t, 0); }
+function putOnToday(id, on) {
+  const t = getTask(id);
+  if (!t) return;
+  const prev = {dueDate: t.dueDate || null, startDate: t.startDate || null};
+  if (on) {
+    t.dueDate = todayISO();
+  } else {
+    t.dueDate = addDays(todayISO(), 1);
+    if (t.startDate && daysFromToday(t.startDate) <= 0) t.startDate = null;
+    if (isMust(id)) { const p = ensurePlan(); p.musts = p.musts.filter(x => x !== id); }
+  }
+  t.updatedAt = Date.now();
+  save();
+  return prev;
+}
+function toggleToday(id) {
+  const t = getTask(id);
+  if (!t) return;
+  const on = !onToday(t);
+  const prev = putOnToday(id, on);
+  renderAll();
+  showToast(on ? 'On Next for today' : 'Moved to tomorrow', {undo: () => {
+    t.dueDate = prev.dueDate; t.startDate = prev.startDate; t.updatedAt = Date.now(); save(); renderAll();
+  }});
+}
+function addCandidates(q) {
+  q = (q || '').trim().toLowerCase();
+  const score = t => {
+    if (t.status === 'wip') return 0;
+    if (t.priority === 1) return 1;
+    const n = daysFromToday(t.dueDate);
+    if (n !== null && n <= 7) return 2 + n / 10;
+    if (n !== null) return 4;
+    return 3;
+  };
+  return state.tasks
+    .filter(t => isOpen(t) && !t.deleted && !t.trashedAt && !onToday(t) && (!q || (t.name || '').toLowerCase().includes(q)))
+    .sort((a, b) => score(a) - score(b) || (b.updatedAt || 0) - (a.updatedAt || 0))
+    .slice(0, 40);
+}
+function openAddToToday() {
+  const added = new Map();   // id -> previous dates, so a second tap undoes
+  let ov = document.getElementById('add-today-modal');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.className = 'modal-overlay';
+    ov.id = 'add-today-modal';
+    document.body.appendChild(ov);
+  }
+  const finish = () => { ov.classList.remove('open'); renderAll(); if (added.size) showToast(added.size === 1 ? 'One more on today' : added.size + ' more on today'); };
+  ov.onclick = e => { if (e.target === ov) finish(); };
+  ov.innerHTML = `
+    <div class="modal pd-modal at-modal">
+      <h3>Add to today</h3>
+      <p class="pd-lead">Tap what you’ll do today. It gets today’s date and shows up on Next.</p>
+      <input type="search" class="at-search" placeholder="Search your tasks" autocomplete="off">
+      <div class="pd-list at-list"></div>
+      <div class="modal-actions"><span class="pd-count"></span><button class="btn-save" data-a="done">Done</button></div>
+    </div>`;
+  const list = ov.querySelector('.at-list'), search = ov.querySelector('.at-search');
+  const paint = () => {
+    const rows = addCandidates(search.value);
+    const shown = [...rows, ...[...added.keys()].map(getTask).filter(t => t && !rows.includes(t))];
+    list.innerHTML = shown.length ? shown.map(t => `
+      <button type="button" class="pd-row${added.has(t.id) ? ' on' : ''}" data-id="${esc(t.id)}">
+        <span class="pd-tick">${svgCheck(11, 2)}</span>
+        <span class="wd-dot" style="--w:${worldInfo(taskWorld(t)).color}"></span>
+        <span class="pd-name">${esc(t.name)}</span>
+        <span class="pd-why">${added.has(t.id) ? 'today' : esc(t.dueDate ? fmtDue(t.dueDate) : t.status === 'wip' ? 'in progress' : listName(t.pid))}</span>
+      </button>`).join('') : `<div class="at-empty">${search.value ? 'Nothing matches.' : 'Everything open is already on today.'}</div>`;
+    list.querySelectorAll('.pd-row').forEach(r => r.onclick = () => {
+      const id = r.dataset.id, t = getTask(id);
+      if (added.has(id)) { const p = added.get(id); t.dueDate = p.dueDate; t.startDate = p.startDate; t.updatedAt = Date.now(); added.delete(id); save(); }
+      else added.set(id, putOnToday(id, true));
+      paint();
+    });
+    ov.querySelector('.pd-count').textContent = added.size ? added.size + ' added' : '';
+  };
+  search.oninput = paint;
+  search.onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); finish(); } };
+  ov.querySelector('[data-a="done"]').onclick = finish;
+  paint();
+  ov.classList.add('open');
+  if (!matchMedia('(pointer: coarse)').matches) setTimeout(() => search.focus(), 30);
 }
 
 function closeDayRow() {
