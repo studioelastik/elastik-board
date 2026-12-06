@@ -14073,8 +14073,9 @@ const WORLDS = [
 function worldInfo(id) { return WORLDS.find(w => w.id === id) || WORLDS[0]; }
 function listWorld(pid) { const p = getProject(pid); return (p && p.world) || 's'; }
 function taskWorld(t)   { return listWorld(t.pid); }
-UI.world = prefGet('mc_world', '');
-if (!WORLDS.some(w => w.id === UI.world)) UI.world = '';
+// The Studio / Private / Family filter is gone: everything always shows, and
+// worlds survive only as headings over the lists in the sidebar.
+UI.world = '';
 function inWorld(t) { return !UI.world || taskWorld(t) === UI.world; }
 function setWorld(w) {
   UI.world = UI.world === w ? '' : w;
@@ -14099,6 +14100,8 @@ function worldMenuItems(pid) {
 
 function renderWorldSwitch() {
   const el = document.getElementById('world-switch');
+  if (el) { el.innerHTML = ''; el.style.display = 'none'; }
+  return;
   if (!el) return;
   const btn = (id, name, color) =>
     `<button type="button" class="ws-btn${UI.world === id ? ' on' : ''}" data-w="${id}" aria-pressed="${UI.world === id}"${color ? ` style="--w:${color}"` : ''}>${name}</button>`;
