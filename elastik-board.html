@@ -5033,6 +5033,121 @@ button.now-title:hover { color: color-mix(in srgb, var(--w) 70%, var(--text)); }
   #world-switch { margin: 6px 12px 8px; }
   .ws-btn { height: 30px; font-size: 13px; }
 }
+
+/* ── Three views: Dump · Next · Deep dive ── */
+#primary-nav, #dump-view { --dv-line: var(--hairline, color-mix(in srgb, var(--text) 12%, transparent)); }
+#primary-nav { padding: 4px 0 6px; }
+.pn-item {
+  display: flex; align-items: center; gap: 10px;
+  width: calc(100% - 14px); margin: 0 7px 2px; padding: 7px 8px;
+  border: none; background: none; border-radius: 8px; cursor: pointer;
+  font: inherit; color: var(--text); text-align: left;
+}
+.pn-item:hover { background: var(--mc-hover); }
+.pn-item.active { background: var(--mc-sel); }
+.pn-glyph { width: 22px; height: 22px; flex-shrink: 0; color: var(--text-2); display: flex; }
+.pn-glyph .cut { stroke: var(--surface); }
+.pn-glyph .cut-fill { fill: var(--surface); }
+.pn-item.active .pn-glyph { color: var(--accent); }
+.pn-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.pn-label { font-size: 14.5px; font-weight: 600; line-height: 1.2; }
+.pn-sub { font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pn-deep-label {
+  margin: 12px 15px 2px; padding-top: 10px; border-top: 1px solid var(--dv-line);
+  font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3);
+}
+
+#dump-view { flex: 1 1 auto; min-height: 0; flex-direction: column; background: var(--surface); padding-top: var(--titlebar-h, 0px); }
+.dv-head { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 12px 16px 10px; min-height: 48px; }
+.dv-head .th-collapse {
+  width: 26px; height: 26px; border-radius: 6px; border: none; background: none; cursor: pointer;
+  color: var(--text-2); display: flex; align-items: center; justify-content: center;
+}
+.dv-head .th-collapse:hover { background: var(--mc-hover); color: var(--text); }
+.dv-title { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+.dv-count { font-size: 13px; color: var(--text-3); margin-left: 4px; }
+.dv-stream { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 8px 20px 16px; }
+.dv-col { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.dv-day { align-self: center; font-size: 12px; color: var(--text-3); margin: 14px 0 2px; }
+.dv-older {
+  align-self: center; border: none; background: none; cursor: pointer; font: inherit;
+  font-size: 13px; color: var(--accent); padding: 4px 8px;
+}
+.dv-msg { align-self: flex-end; max-width: 85%; display: flex; flex-direction: column; align-items: flex-end; }
+.dv-bubble {
+  border: none; font: inherit; text-align: left; color: var(--text);
+  background: color-mix(in srgb, var(--text) 7%, var(--surface));
+  border-radius: 18px; padding: 9px 14px; font-size: 15px; line-height: 1.4;
+  white-space: pre-wrap; overflow-wrap: anywhere; cursor: pointer;
+}
+button.dv-bubble:hover { background: color-mix(in srgb, var(--text) 10%, var(--surface)); }
+.dv-todo .dv-bubble {
+  display: flex; align-items: flex-start; gap: 9px; cursor: default;
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--dv-line);
+}
+.dv-check {
+  width: 18px; height: 18px; margin-top: 1px; flex-shrink: 0; border-radius: 50%;
+  border: 1.5px solid var(--text-3); background: none; cursor: pointer; color: transparent;
+  display: flex; align-items: center; justify-content: center; padding: 0;
+}
+.dv-check:hover { border-color: var(--accent); }
+.dv-todo.done .dv-check { background: var(--accent); border-color: var(--accent); color: #fff; }
+.dv-todo-text { border: none; background: none; font: inherit; color: inherit; text-align: left; padding: 0; cursor: pointer; overflow-wrap: anywhere; }
+.dv-todo.done .dv-todo-text { color: var(--text-3); text-decoration: line-through; }
+.dv-meta { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text-3); margin: 3px 8px 0; }
+.dv-meta .wd-dot { width: 6px; height: 6px; }
+.dv-empty { max-width: 420px; margin: 18vh auto 0; text-align: center; }
+.dv-empty-title { font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+.dv-empty-sub { margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: var(--text-2); }
+
+.dv-composer { flex: 0 0 auto; padding: 6px 20px 16px; }
+.dv-box {
+  max-width: 680px; margin: 0 auto; border-radius: 24px; padding: 12px 12px 10px 16px;
+  background: var(--surface); box-shadow: 0 0 0 1px var(--dv-line), 0 6px 24px rgba(0,0,0,.06);
+}
+.dv-box:focus-within { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, var(--dv-line)), 0 6px 24px rgba(0,0,0,.08); }
+#dv-input {
+  display: block; width: 100%; resize: none; border: none; outline: none; background: none;
+  font: inherit; font-size: 16px; line-height: 1.45; color: var(--text); padding: 2px 0 8px; max-height: 220px;
+}
+#dv-input::placeholder { color: var(--text-3); }
+.dv-bar { display: flex; align-items: center; gap: 6px; }
+.dv-spacer { flex: 1; }
+.dv-kind { display: flex; padding: 2px; border-radius: 999px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.dv-kind button {
+  border: none; background: none; font: inherit; font-size: 13px; color: var(--text-2);
+  padding: 4px 11px; border-radius: 999px; cursor: pointer;
+}
+.dv-kind button.on { background: var(--surface); color: var(--text); font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.dv-listening { font-size: 13px; color: var(--accent); margin-left: 4px; }
+.dv-lang {
+  border: none; background: none; font: inherit; font-size: 11.5px; font-weight: 600; color: var(--text-3);
+  padding: 4px 6px; border-radius: 6px; cursor: pointer;
+}
+.dv-lang:hover { background: var(--mc-hover); color: var(--text); }
+.dv-mic, .dv-send {
+  width: 34px; height: 34px; border-radius: 50%; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.dv-mic { background: none; color: var(--text-2); }
+.dv-mic:hover { background: var(--mc-hover); color: var(--text); }
+.dv-mic.on { background: var(--accent); color: #fff; animation: dv-pulse 1.6s ease-in-out infinite; }
+@keyframes dv-pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 40%, transparent); } 50% { box-shadow: 0 0 0 7px transparent; } }
+.dv-send { background: var(--text); color: var(--surface); }
+.dv-send:disabled { background: color-mix(in srgb, var(--text) 14%, transparent); cursor: default; }
+.dv-hint { max-width: 680px; margin: 7px auto 0; text-align: center; font-size: 11.5px; color: var(--text-3); }
+body.dump-mode .bnav-add { display: none; }
+#bnav-deep span { white-space: nowrap; }
+#dump-view .dv-box { box-shadow: 0 0 0 1px var(--dv-line), 0 6px 24px rgba(0,0,0,.06); }
+#dump-view .dv-box:focus-within { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, var(--dv-line)), 0 6px 24px rgba(0,0,0,.08); }
+@media (max-width: 768px) {
+  .pn-sub { display: none; }
+  .pn-item { padding: 8px 9px; }
+  .dv-stream { padding: 6px 14px 12px; }
+  .dv-composer { padding: 4px 10px calc(70px + env(safe-area-inset-bottom)); }
+  .dv-hint { display: none; }
+  .dv-empty { margin-top: 12vh; padding: 0 12px; }
+}
 </style>
 
 <!-- EditorJS core + block tools (rich-text notes editor) -->
@@ -5070,7 +5185,13 @@ button.now-title:hover { color: color-mix(in srgb, var(--w) 70%, var(--text)); }
     </button>
     <div id="rail-sep"></div>
     <div id="rail-nav">
-      <button class="rail-btn" id="rail-tasks" onclick="setView('tasks')" data-tip="Tasks  ·  1" aria-label="Tasks">
+      <button class="rail-btn" id="rail-dump" onclick="goPrimary('dump')" data-tip="Dump  ·  1" aria-label="Dump">
+        <svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 2C5.9 2 2 5.4 2 9.7c0 2.4 1.2 4.5 3.2 5.9L4.4 19.6c-.1.5.4.9.9.6l4.1-2.3c.5.1 1 .1 1.6.1 5.1 0 9-3.4 9-7.7S16.1 2 11 2z" fill="currentColor"/><g class="cut-fill"><circle cx="7" cy="9.8" r="1.3"/><circle cx="11" cy="9.8" r="1.3"/><circle cx="15" cy="9.8" r="1.3"/></g></svg>
+      </button>
+      <button class="rail-btn" id="rail-next" onclick="goPrimary('next')" data-tip="Next  ·  2" aria-label="Next">
+        <svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="currentColor"/><path class="cut" d="M6.5 11h8.2M11.4 7.2l3.8 3.8-3.8 3.8" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="rail-btn" id="rail-tasks" onclick="goPrimary('deep')" data-tip="Deep dive  ·  3" aria-label="Deep dive">
         <svg width="22" height="22" viewBox="0 0 22 22"><rect x="1" y="1" width="20" height="20" rx="5" fill="currentColor"/><path class="cut" d="M6.4 11.3l3.1 3.1 6.1-6.5" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="rail-dot"></span>
       </button>
@@ -5105,6 +5226,8 @@ button.now-title:hover { color: color-mix(in srgb, var(--w) 70%, var(--text)); }
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
     </div>
+    <!-- Dump · Next · Deep dive, rendered by renderPrimaryNav() -->
+    <div id="primary-nav"></div>
     <div id="sidebar-views">
       <div class="sidebar-section-label">Views</div>
       <div class="sidebar-item" onclick="setView('today')" id="nav-today">
@@ -5298,6 +5421,7 @@ button.now-title:hover { color: color-mix(in srgb, var(--w) 70%, var(--text)); }
     <div id="time-view" style="display:none"></div>
     <div id="today-view" style="display:none"></div>
     <div id="inbox-view" style="display:none"></div>
+    <div id="dump-view" style="display:none"></div>
 
     <!-- ── Task pane (TickTick-style list) + detail pane ── -->
     <div id="tasks-view">
@@ -5444,16 +5568,24 @@ button.now-title:hover { color: color-mix(in srgb, var(--w) 70%, var(--text)); }
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 5.5h16M3 11h16M3 16.5h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       <span>Menu</span>
     </button>
-    <button class="bnav-btn" id="bnav-search" onclick="openSearch()">
-      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="9.6" cy="9.6" r="6.6" stroke="currentColor" stroke-width="2.4"/><path d="M14.6 14.6l5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-      <span>Search</span>
+    <button class="bnav-btn" id="bnav-dump" onclick="goPrimary('dump')">
+      <svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 2C5.9 2 2 5.4 2 9.7c0 2.4 1.2 4.5 3.2 5.9L4.4 19.6c-.1.5.4.9.9.6l4.1-2.3c.5.1 1 .1 1.6.1 5.1 0 9-3.4 9-7.7S16.1 2 11 2z" fill="currentColor"/><g class="cut-fill"><circle cx="7" cy="9.8" r="1.3"/><circle cx="11" cy="9.8" r="1.3"/><circle cx="15" cy="9.8" r="1.3"/></g></svg>
+      <span>Dump</span>
+    </button>
+    <button class="bnav-btn" id="bnav-next" onclick="goPrimary('next')">
+      <svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="currentColor"/><path class="cut" d="M6.5 11h8.2M11.4 7.2l3.8 3.8-3.8 3.8" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Next</span>
     </button>
     <button class="bnav-btn bnav-add" onclick="openAddFromScope()" aria-label="New task">
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 4v14M4 11h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
-    <button class="bnav-btn" id="bnav-tasks" onclick="setView('tasks')">
+    <button class="bnav-btn" id="bnav-deep" onclick="goPrimary('deep')">
       <svg width="22" height="22" viewBox="0 0 22 22"><rect x="1" y="1" width="20" height="20" rx="5" fill="currentColor"/><path class="cut" d="M6.4 11.3l3.1 3.1 6.1-6.5" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Tasks</span>
+      <span>Deep dive</span>
+    </button>
+    <button class="bnav-btn" id="bnav-search" onclick="openSearch()">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="9.6" cy="9.6" r="6.6" stroke="currentColor" stroke-width="2.4"/><path d="M14.6 14.6l5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>Search</span>
     </button>
     <button class="bnav-btn" id="bnav-time" onclick="setView('time')">
       <svg width="22" height="22" viewBox="0 0 22 22"><rect x="1" y="2" width="20" height="18.5" rx="4.6" fill="currentColor"/><path class="cut" d="M1.5 7.4h19" fill="none" stroke-width="1.2" opacity=".6"/><g class="cut-fill"><circle cx="6.8" cy="11.4" r="1.25"/><circle cx="11" cy="11.4" r="1.25"/><circle cx="15.2" cy="11.4" r="1.25"/><circle cx="6.8" cy="15.4" r="1.25"/><circle cx="11" cy="15.4" r="1.25"/></g></svg>
@@ -7148,6 +7280,7 @@ function saveCaptureText(text, opts) {
   save();
   updateInboxBadge();
   if (currentView === 'inbox') renderInbox();
+  if (currentView === 'dump') renderDump(true);
   if (!opts.silent) flashCaptureSaved();
 }
 function flashCaptureSaved() {
@@ -10508,7 +10641,7 @@ function openAddInSection(pid, sid) {
 // ── Scope: what the task pane is showing ───────────────────────────────
 let taskScope = (function () {
   try {
-    const s = JSON.parse(localStorage.getItem('mc_scope')) || {type:'today'};
+    const s = JSON.parse(localStorage.getItem('mc_scope')) || {type:'next'};
     // Folder scopes no longer exist, and a list can be gone by the next launch
     // (deleted on another device, or the old Asana list) — either way the
     // session opens on Today rather than on an empty "No list".
@@ -10532,6 +10665,7 @@ else if (taskScope.type === 'all') { filterProject = null; }
 function scopeTitle() {
   switch (taskScope.type) {
     case 'today':     return 'Today';
+    case 'next':      return 'Next';
     case 'next7':     return 'Next 7 Days';
     case 'completed': return 'Completed';
     case 'trash':     return 'Trash';
@@ -10550,6 +10684,7 @@ function scopeTitle() {
 function scopeEmoji() {
   switch (taskScope.type) {
     case 'today': return '📅';
+    case 'next':  return '';
     case 'next7': return '🗓️';
     case 'completed': return '✅';
     case 'trash': return '🗑️';
@@ -10597,6 +10732,7 @@ function scopeTasks() {
   let out = state.tasks.slice();
   switch (taskScope.type) {
     case 'today':
+    case 'next':
       out = out.filter(t => isOpen(t) && dueOrStartedWithin(t, 0));
       break;
     case 'next7':
@@ -10645,7 +10781,8 @@ function scopeCompleted() {
   const doneToday = t => isoDay(new Date(closedAt(t))) === today;
   let out;
   switch (type) {
-    case 'today':  out = closed.filter(t => doneToday(t) && dueOrStartedWithin(t, 0)); break;
+    case 'today':
+    case 'next':   out = closed.filter(t => doneToday(t) && dueOrStartedWithin(t, 0)); break;
     case 'next7':  out = closed.filter(t => doneToday(t) && dueOrStartedWithin(t, 7)); break;
     case 'list':   out = closed.filter(t => t.pid === taskScope.id); break;
     case 'tag':    out = closed.filter(t => (t.tags || []).includes(taskScope.id)); break;
@@ -10702,6 +10839,7 @@ function groupKeyFor(t) {
 // ── Navigation ─────────────────────────────────────────────────────────
 function openScope(sc) {
   taskScope = sc;
+  if (sc.type !== 'next') prefSetJSON('mc_deep_scope', sc);
   addBarSection = null;
   saveScope();
   detailTaskId = null;
@@ -10976,6 +11114,7 @@ function renameTag(tag) {
 }
 
 function renderSidebar() {
+  renderPrimaryNav();
   renderWorldSwitch();
   renderSmartLists();
   renderListsGroup();
@@ -11011,9 +11150,10 @@ function renderSidebar() {
 }
 
 function renderRail() {
-  const map = {tasks:'rail-tasks', time:'rail-calendar', captures:'rail-tasks'};
-  ['rail-tasks','rail-calendar'].forEach(id =>
-    document.getElementById(id)?.classList.toggle('active', map[currentView] === id));
+  const p = primaryView();
+  const map = {dump:'rail-dump', next:'rail-next', deep:'rail-tasks'};
+  ['rail-dump','rail-next','rail-tasks','rail-calendar'].forEach(id =>
+    document.getElementById(id)?.classList.toggle('active', currentView === 'time' ? id === 'rail-calendar' : map[p] === id));
   const bell = document.getElementById('rail-bell');
   if (bell) bell.classList.toggle('has-alert', notificationItems().length > 0);
 }
@@ -11145,7 +11285,7 @@ function renderTasksView() {
     : taskScope.type === 'list' || taskScope.type === 'lsection' ? 'Add task to ' + scopeTitle()
     : 'Add task';
 
-  document.body.classList.toggle('td-mode', taskScope.type === 'today');
+  document.body.classList.toggle('td-mode', taskScope.type === 'next');
   renderShellTimer();
   renderTaskList();
   renderDetail();
@@ -11228,7 +11368,7 @@ function renderTaskList() {
   box.innerHTML = '';
 
   // Today has its own calm layout: one hero, the musts, the rest folded.
-  if (taskScope.type === 'today') { renderTodayList(box, rows, closed); return; }
+  if (taskScope.type === 'next') { renderTodayList(box, rows, closed); return; }
 
   const secs = taskScope.type === 'list' && UI.group === 'none' ? listSections(taskScope.id) : [];
   if (!rows.length && !closed.length && !secs.length) {
@@ -11286,7 +11426,7 @@ function taskRow(t) {
   if ((t.notes || '').trim())
     meta.push(`<span class="tl-note" title="Has a description"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><rect x="1.4" y="1.4" width="11.2" height="11.2" rx="2.6" stroke="currentColor" stroke-width="1.2"/><path d="M4 5h6M4 7.4h6M4 9.8h3.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></span>`);
   // In Today every row is today's, so its date would only repeat the title.
-  if (t.dueDate && !(taskScope.type === 'today' && daysFromToday(t.dueDate) === 0 && !t.repeat))
+  if (t.dueDate && !((taskScope.type === 'today' || taskScope.type === 'next') && daysFromToday(t.dueDate) === 0 && !t.repeat))
     meta.push(`<span class="tl-due ${dueClass(t.dueDate)}">${t.repeat ? DP_ICON.repeatSm : ''}${esc(rowWhenLabel(t))}</span>`);
   if (inTrash && t.deletedAt) meta.push(`<span>deleted ${esc(fmtDue(isoDay(new Date(t.deletedAt))))}</span>`);
   // Owners sit on the name's line, not in meta — on a phone meta wraps to
@@ -11310,7 +11450,7 @@ function taskRow(t) {
     ${owners.length ? `<span class="tl-owners">${owners.map(personPill).join('')}</span>` : ''}
     ${t.priority ? flagSVG(prioColor(t.priority)) : ''}
     ${!inTrash && (isMust(t.id) || isOpen(t))
-      ? `<button type="button" class="tl-star${isMust(t.id) ? ' on' : ''}${taskScope.type === 'today' ? '' : ' tl-star-any'}" aria-label="${isMust(t.id) ? 'Remove from musts' : 'Make it a must'}" data-tip="${isMust(t.id) ? 'Remove from musts' : 'Make it a must'}">${STAR_SVG}</button>` : ''}
+      ? `<button type="button" class="tl-star${isMust(t.id) ? ' on' : ''}${taskScope.type === 'today' || taskScope.type === 'next' ? '' : ' tl-star-any'}" aria-label="${isMust(t.id) ? 'Remove from musts' : 'Make it a must'}" data-tip="${isMust(t.id) ? 'Remove from musts' : 'Make it a must'}">${STAR_SVG}</button>` : ''}
     ${inTrash ? '<button class="tl-restore">Restore</button>' : ''}`;
   row.querySelector('.tl-star')?.addEventListener('click', e => { e.stopPropagation(); toggleMust(t.id); });
   if (UI.world === '' && !inTrash) row.style.setProperty('--w', worldInfo(taskWorld(t)).color);
@@ -11592,7 +11732,7 @@ function defaultPidForScope() {
   return pick;
 }
 function defaultDueForScope() {
-  if (taskScope.type === 'today') return todayISO();
+  if (taskScope.type === 'today' || taskScope.type === 'next') return todayISO();
   if (taskScope.type === 'next7') return todayISO();
   return '';
 }
@@ -13400,7 +13540,7 @@ function openListMenu(anchor) {
     {sep:true},
     ...worldMenuItems(lid),
   );
-  if (taskScope.type === 'today') items.splice(2, 0,
+  if (taskScope.type === 'next') items.splice(2, 0,
     {label:'Plan today’s three…', icon:'★', fn: () => openPlanDay()},
     {label:'Focus on Now', icon:'◎', fn: () => openFocusMode()},
     {label:'Close the day…', icon:'☾', fn: () => openCloseDay()},
@@ -13732,7 +13872,10 @@ function setView(v) {
   // Everything the rail can reach carries its own header, so the old toolbar
   // and status bar stay out of the way. The board keeps them — it is the one
   // view you can only reach from a menu, and needs a way back.
-  document.body.classList.toggle('chrome-off', v === 'tasks' || v === 'captures' || v === 'time');
+  document.body.classList.toggle('chrome-off', v === 'tasks' || v === 'captures' || v === 'time' || v === 'dump');
+  document.body.classList.toggle('dump-mode', v === 'dump');
+  document.getElementById('dump-view').style.display = v === 'dump' ? 'flex' : 'none';
+  if (v !== 'dump' && dictation) stopDictation();
   document.getElementById('tasks-view')?.classList.toggle('on', v === 'tasks');
   document.getElementById('kanban-view').style.display = v === 'kanban' ? 'flex'  : 'none';
   document.getElementById('list-view').style.display   = v === 'list'   ? 'block' : 'none';
@@ -13748,11 +13891,11 @@ function setView(v) {
     const el = document.getElementById(id);
     if (el) el.className = 'sidebar-item' + (v === id.slice(4) ? ' active' : '');
   });
-  document.getElementById('bnav-tasks')?.classList.toggle('active', v === 'tasks');
+
   document.getElementById('bnav-time')?.classList.toggle('active', v === 'time');
 
   const headerTitle = document.getElementById('header-title');
-  const chromeless = v === 'time' || v === 'captures';
+  const chromeless = v === 'time' || v === 'captures' || v === 'dump';
   if (headerTitle) headerTitle.style.visibility = chromeless ? 'hidden' : '';
   const addBtn = document.getElementById('add-task-main');
   if (addBtn) addBtn.style.display = chromeless ? 'none' : '';
@@ -13762,6 +13905,7 @@ function setView(v) {
   else if (v === 'list')     renderList();
   else if (v === 'time')     renderTime();
   else if (v === 'captures') renderInbox();
+  else if (v === 'dump')     { renderDump(true); setTimeout(() => { if (!matchMedia('(pointer: coarse)').matches) document.getElementById('dv-input')?.focus(); }, 30); }
   renderSidebar();
   renderStatusBar();
 }
@@ -13775,6 +13919,7 @@ function renderAll() {
   else if (currentView === 'list')     renderList();
   else if (currentView === 'time')     renderTime();
   else if (currentView === 'captures') renderInbox();
+  else if (currentView === 'dump')     renderDump();
   renderTimerPill();
   if (typeof renderCoachBar === 'function') renderCoachBar();
   if (openCardId) {
@@ -13880,8 +14025,9 @@ function wireShell() {
     if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
     if (document.querySelector('.modal-overlay.open')) return;
     switch (e.key) {
-      case '1': e.preventDefault(); setView('tasks'); break;
-      case '2': e.preventDefault(); setView('time'); break;
+      case '1': e.preventDefault(); goPrimary('dump'); break;
+      case '2': e.preventDefault(); goPrimary('next'); break;
+      case '3': e.preventDefault(); goPrimary('deep'); break;
       case 'a': case 'A': e.preventDefault(); focusAddTask(); break;
       case 't': case 'T': e.preventDefault(); openScope({type:'today'}); break;
       case '?': e.preventDefault(); openHelp(document.getElementById('rail-help')); break;
@@ -14472,6 +14618,333 @@ function openCloseDay() {
     showToast(`Day closed${bits.length ? ' · ' + bits.join(' · ') : ''}. Good night.`, {duration: 6000});
   };
   setTimeout(() => ov.querySelector('#cd-dump')?.focus({preventScroll: true}), 80);
+}
+
+/* ── Three views: Dump · Next · Deep dive ─────────────────────────────────
+   Dump is where things go in: a chat-like stream with a big composer and
+   dictation. Next is the calm layout of what to do now (the `next` scope of
+   the task pane). Deep dive is everything else the task pane can show —
+   lists, smart lists, tags, filters, completed, trash — and remembers where
+   you last were in it. The sidebar holds all three, then the Deep dive
+   doors below them. */
+function primaryView() {
+  if (currentView === 'dump') return 'dump';
+  if (currentView === 'tasks' && taskScope.type === 'next') return 'next';
+  return 'deep';
+}
+function lastDeepScope() {
+  const s = prefGetJSON('mc_deep_scope', null);
+  if (!s || !s.type || s.type === 'next') return {type:'today'};
+  if (s.type === 'list' && !getProject(s.id)) return {type:'today'};
+  return s;
+}
+function goPrimary(p) {
+  if (p === 'dump') { setView('dump'); closeDrawer(); }
+  else if (p === 'next') openScope({type:'next'});
+  else openScope(lastDeepScope());
+}
+const PRIMARY = [
+  {id:'dump', label:'Dump', sub:'Empty your head', key:'1',
+   glyph:'<svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 2C5.9 2 2 5.4 2 9.7c0 2.4 1.2 4.5 3.2 5.9L4.4 19.6c-.1.5.4.9.9.6l4.1-2.3c.5.1 1 .1 1.6.1 5.1 0 9-3.4 9-7.7S16.1 2 11 2z" fill="currentColor"/><g class="cut-fill"><circle cx="7" cy="9.8" r="1.3"/><circle cx="11" cy="9.8" r="1.3"/><circle cx="15" cy="9.8" r="1.3"/></g></svg>'},
+  {id:'next', label:'Next', sub:'Do this now', key:'2',
+   glyph:'<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="currentColor"/><path class="cut" d="M6.5 11h8.2M11.4 7.2l3.8 3.8-3.8 3.8" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
+  {id:'deep', label:'Deep dive', sub:'Everything', key:'3',
+   glyph:'<svg width="22" height="22" viewBox="0 0 22 22"><rect x="1" y="1" width="20" height="20" rx="5" fill="currentColor"/><path class="cut" d="M6.4 11.3l3.1 3.1 6.1-6.5" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
+];
+function renderPrimaryNav() {
+  const el = document.getElementById('primary-nav');
+  if (!el) return;
+  const cur = primaryView();
+  const sorting = (state.inbox || []).length;
+  el.innerHTML = PRIMARY.map(p => `
+    <button type="button" class="pn-item${cur === p.id ? ' active' : ''}" data-p="${p.id}">
+      <span class="pn-glyph">${p.glyph}</span>
+      <span class="pn-text"><span class="pn-label">${p.label}</span><span class="pn-sub">${p.sub}</span></span>
+      ${p.id === 'dump' && sorting ? `<span class="sb-count">${sorting}</span>` : ''}
+      ${p.id === 'next' && mustIds().length ? `<span class="sb-count">${mustIds().filter(id => isOpen(getTask(id))).length || ''}</span>` : ''}
+    </button>`).join('') + '<div class="pn-deep-label">Deep dive</div>';
+  el.querySelectorAll('.pn-item').forEach(b => b.onclick = () => goPrimary(b.dataset.p));
+  // Phone bar and rail follow the same three.
+  ['dump','next','deep'].forEach(id => {
+    document.getElementById('bnav-' + id)?.classList.toggle('active', cur === id);
+    document.getElementById('rail-' + (id === 'deep' ? 'tasks' : id))?.classList.toggle('active', cur === id);
+  });
+}
+
+// ── The Dump view ──
+let dumpKind = prefGet('mc_dump_kind', 'thought') === 'todo' ? 'todo' : 'thought';
+let dumpDays = 7;
+function dumpItems() {
+  const since = Date.now() - dumpDays * 86400000;
+  const thoughts = (state.inbox || []).map(i => ({kind:'thought', id:i.id, text:i.text, at:i.createdAt || 0}));
+  const todos = state.tasks.filter(t => t.dumpedAt).map(t => ({kind:'todo', id:t.id, text:t.name, at:t.dumpedAt, t}));
+  const all = [...thoughts, ...todos].sort((a, b) => a.at - b.at);
+  return {shown: all.filter(i => i.at >= since || (i.kind === 'thought')), older: all.filter(i => i.at < since && i.kind !== 'thought').length};
+}
+function dumpDayLabel(ts) {
+  const n = daysFromToday(isoDay(new Date(ts)));
+  if (n === 0) return 'Today';
+  if (n === -1) return 'Yesterday';
+  return new Date(ts).toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'long'});
+}
+function ensureDumpView() {
+  const el = document.getElementById('dump-view');
+  if (!el || el.dataset.built) return el;
+  el.dataset.built = '1';
+  el.innerHTML = `
+    <div class="dv-head">
+      <button class="th-collapse" onclick="toggleMenuBtn()" data-tip="Toggle sidebar" aria-label="Toggle sidebar">
+        <svg width="17" height="17" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="12" rx="2.4" stroke="currentColor" stroke-width="1.4"/><path d="M7 3v12" stroke="currentColor" stroke-width="1.4"/><path d="M11.6 7.2L9.9 9l1.7 1.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="dv-title">Dump</span>
+      <span class="dv-count" id="dv-count"></span>
+    </div>
+    <div class="dv-stream" id="dv-stream"></div>
+    <div class="dv-composer">
+      <div class="dv-box">
+        <textarea id="dv-input" rows="1" placeholder="What’s on your mind?" aria-label="Dump a thought or a to-do" autocomplete="off"></textarea>
+        <div class="dv-bar">
+          <div class="dv-kind" role="group" aria-label="Kind">
+            <button type="button" data-k="thought">Thought</button><button type="button" data-k="todo">To-do</button>
+          </div>
+          <span class="dv-listening" id="dv-listening" hidden>Listening…</span>
+          <span class="dv-spacer"></span>
+          <button type="button" class="dv-lang" id="dv-lang" data-tip="Dictation language" hidden></button>
+          <button type="button" class="dv-mic" id="dv-mic" aria-label="Dictate" data-tip="Dictate">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="6.6" y="1.8" width="6.8" height="10.6" rx="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M3.8 9.4a6.2 6.2 0 0 0 12.4 0M10 15.6v2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" class="dv-send" id="dv-send" aria-label="Add">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 13V3.4M3.6 7.6 8 3.2l4.4 4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="dv-hint" id="dv-hint"></div>
+    </div>`;
+  const input = el.querySelector('#dv-input');
+  const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 220) + 'px'; paintComposer(); };
+  input.addEventListener('input', grow);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendDump(); }
+    if (e.key === 'Escape') input.blur();
+  });
+  el.querySelector('#dv-send').onclick = sendDump;
+  el.querySelector('#dv-mic').onclick = toggleDictation;
+  el.querySelector('#dv-lang').onclick = cycleDictLang;
+  el.querySelectorAll('.dv-kind button').forEach(b => b.onclick = () => {
+    dumpKind = b.dataset.k; prefSet('mc_dump_kind', dumpKind); paintComposer(); input.focus();
+  });
+  paintComposer();
+  return el;
+}
+function paintComposer() {
+  const el = document.getElementById('dump-view');
+  if (!el) return;
+  el.querySelectorAll('.dv-kind button').forEach(b => b.classList.toggle('on', b.dataset.k === dumpKind));
+  const input = el.querySelector('#dv-input');
+  input.placeholder = dumpKind === 'todo' ? 'A to-do… (#tag ~fri ! work here too)' : 'What’s on your mind?';
+  el.querySelector('#dv-send').disabled = !input.value.trim();
+  const listening = !!dictation;
+  el.querySelector('#dv-mic').classList.toggle('on', listening);
+  el.querySelector('#dv-listening').hidden = !listening;
+  const lang = el.querySelector('#dv-lang');
+  lang.hidden = !SpeechRec;
+  lang.textContent = dictLang().slice(0, 2).toUpperCase();
+  el.querySelector('#dv-hint').textContent = dumpKind === 'todo'
+    ? 'Lands in ' + listName(defaultDumpPid()) + '. Enter to add, Shift-Enter for a new line.'
+    : 'Thoughts wait in the dump until you sort them. Enter to add.';
+}
+function defaultDumpPid() {
+  const pick = '_todos';
+  if (UI.world && listWorld(pick) !== UI.world) {
+    const p = state.projects.find(p => listWorld(p.id) === UI.world);
+    if (p) return p.id;
+  }
+  return pick;
+}
+function sendDump() {
+  const input = document.getElementById('dv-input');
+  if (!input) return;
+  if (dictation) stopDictation();
+  const text = input.value.trim();
+  if (!text) return;
+  if (dumpKind === 'todo') {
+    const q = parseQuickAdd(text);
+    const now = Date.now();
+    state.tasks.unshift({id: uid(), name: q.name || text, pid: defaultDumpPid(), status: 'next',
+      dueDate: q.due, tags: q.tags, priority: q.priority, notes: '', updatedAt: now, dumpedAt: now});
+  } else {
+    if (!state.inbox) state.inbox = [];
+    state.inbox.unshift({id: uid(), text, createdAt: Date.now()});
+  }
+  input.value = '';
+  input.style.height = 'auto';
+  save(); updateInboxBadge();
+  renderDump(true); renderSidebar();
+  input.focus();
+}
+function renderDump(scrollToEnd) {
+  const el = ensureDumpView();
+  if (!el) return;
+  const stream = el.querySelector('#dv-stream');
+  const {shown, older} = dumpItems();
+  const nThoughts = (state.inbox || []).length;
+  el.querySelector('#dv-count').textContent = nThoughts ? `${nThoughts} thought${nThoughts === 1 ? '' : 's'} to sort` : '';
+  const atEnd = stream.scrollHeight - stream.scrollTop - stream.clientHeight < 40;
+  if (!shown.length) {
+    stream.innerHTML = `<div class="dv-empty">
+      <div class="dv-empty-title">Empty your head.</div>
+      <div class="dv-empty-sub">Type or talk. Thoughts and to-dos land here; sort them when you’re ready.</div></div>`;
+  } else {
+    let html = '<div class="dv-col">';
+    if (older) html += `<button type="button" class="dv-older">Show earlier to-dos</button>`;
+    let day = '';
+    shown.forEach(i => {
+      const d = dumpDayLabel(i.at);
+      if (d !== day) { day = d; html += `<div class="dv-day">${esc(d)}</div>`; }
+      const time = new Date(i.at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      if (i.kind === 'thought') {
+        html += `<div class="dv-msg" data-kind="thought" data-id="${esc(i.id)}">
+          <button type="button" class="dv-bubble">${esc(i.text).replace(/\n/g, '<br>')}</button>
+          <div class="dv-meta">${time}</div></div>`;
+      } else {
+        const t = i.t, done = !isOpen(t);
+        const w = worldInfo(taskWorld(t));
+        html += `<div class="dv-msg dv-todo${done ? ' done' : ''}" data-kind="todo" data-id="${esc(i.id)}">
+          <div class="dv-bubble">
+            <button type="button" class="dv-check" aria-label="${done ? 'Reopen' : 'Done'}">${svgCheck(10, 2)}</button>
+            <button type="button" class="dv-todo-text">${esc(t.name)}</button>
+          </div>
+          <div class="dv-meta"><span class="wd-dot" style="--w:${w.color}"></span>To-do · ${esc(listName(t.pid))}${t.dueDate ? ' · ' + esc(fmtDue(t.dueDate)) : ''}${isMust(t.id) ? ' · must' : ''} · ${time}</div></div>`;
+      }
+    });
+    stream.innerHTML = html + '</div>';
+    stream.querySelector('.dv-older')?.addEventListener('click', () => { dumpDays += 30; renderDump(); });
+    stream.querySelectorAll('.dv-msg').forEach(m => {
+      const id = m.dataset.id;
+      if (m.dataset.kind === 'thought') m.querySelector('.dv-bubble').onclick = e => thoughtMenu(e.currentTarget, id);
+      else {
+        m.querySelector('.dv-check').onclick = () => toggleDone(id);
+        m.querySelector('.dv-todo-text').onclick = e => dumpTodoMenu(e.currentTarget, id);
+      }
+    });
+  }
+  if (scrollToEnd || atEnd) stream.scrollTop = stream.scrollHeight;
+  paintComposer();
+}
+function thoughtToTask(id, opts = {}) {
+  const i = (state.inbox || []).find(x => x.id === id);
+  if (!i) return null;
+  const q = parseQuickAdd(i.text);
+  const t = {id: uid(), name: q.name || i.text, pid: opts.pid || defaultDumpPid(), status: 'next',
+    dueDate: q.due, tags: q.tags, priority: q.priority, notes: '', updatedAt: Date.now(), dumpedAt: i.createdAt || Date.now()};
+  state.tasks.unshift(t);
+  state.inbox = state.inbox.filter(x => x.id !== id);
+  return t;
+}
+function thoughtMenu(anchor, id) {
+  const i = (state.inbox || []).find(x => x.id === id);
+  if (!i) return;
+  showPop(anchor, [
+    {label:'Make it a to-do', icon:'☐', fn: () => { thoughtToTask(id); save(); renderAll(); showToast('Now a to-do in ' + listName(defaultDumpPid())); }},
+    {label:'Make it a to-do in…', icon:'📄', fn: () => pickDumpList(anchor, pid => { thoughtToTask(id, {pid}); save(); renderAll(); showToast('Now a to-do in ' + listName(pid)); })},
+    {label:'Make it a must today', icon:'★', fn: () => { const t = thoughtToTask(id); save(); if (t) toggleMust(t.id); renderAll(); }},
+    {sep:true},
+    {label:'Copy text', icon:'⧉', fn: () => { try { navigator.clipboard.writeText(i.text); showToast('Copied'); } catch (_) {} }},
+    {label:'Edit…', icon:'✏️', fn: () => {
+      const v = prompt('Edit thought', i.text);
+      if (v != null && v.trim()) { i.text = v.trim(); save(); renderAll(); }
+    }},
+    {label:'Let it go', danger:true, fn: () => {
+      const idx = state.inbox.indexOf(i);
+      state.inbox = state.inbox.filter(x => x !== i); save(); renderAll();
+      showToast('Let go', {undo: () => { state.inbox.splice(idx, 0, i); save(); renderAll(); }});
+    }},
+  ], {align:'right'});
+}
+function dumpTodoMenu(anchor, id) {
+  const t = getTask(id);
+  if (!t) return;
+  showPop(anchor, [
+    {label: isDone(t) ? 'Mark not done' : 'Mark done', icon:'✓', fn: () => toggleDone(id)},
+    {label: isMust(id) ? 'Remove from today’s musts' : 'Make it a must today', icon:'★', fn: () => toggleMust(id)},
+    {label:'Move to list…', icon:'📄', fn: () => pickDumpList(anchor, pid => { t.pid = pid; delete t.section; t.updatedAt = Date.now(); save(); renderAll(); })},
+    {label:'Open in Deep dive', icon:'→', fn: () => { openScope({type:'list', id:t.pid}); setTimeout(() => openDetail(id), 30); }},
+    {sep:true},
+    {label:'Back to a thought', icon:'💭', fn: () => {
+      state.inbox = state.inbox || [];
+      state.inbox.unshift({id: uid(), text: t.name, createdAt: t.dumpedAt || Date.now()});
+      state.tasks = state.tasks.filter(x => x !== t);
+      save(); renderAll();
+    }},
+    {label:'Move to Trash', danger:true, fn: () => deleteTask(id)},
+  ], {align:'right'});
+}
+function pickDumpList(anchor, fn) {
+  const lists = state.projects.filter(p => !UI.world || listWorld(p.id) === UI.world);
+  setTimeout(() => showPop(anchor, lists.map(p => ({
+    label: (p.id === '_todos' ? 'General' : p.name),
+    icon: p.emoji || '📄',
+    hint: `<span class="wd-dot" style="--w:${worldInfo(listWorld(p.id)).color}"></span>`,
+    fn: () => fn(p.id),
+  })), {align:'right', title:'Move to'}), 0);
+}
+
+// ── Dictation ──
+/* The browser's own speech recognition where it has one (Safari, Chrome).
+   Where it doesn't — the Mac app's web view, some home-screen web apps —
+   the keyboard's dictation still works in the field, so the mic says so. */
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let dictation = null;
+function dictLang() {
+  const saved = prefGet('mc_dict_lang', '');
+  if (saved) return saved;
+  const nav = (navigator.language || 'en-GB');
+  return nav.toLowerCase().startsWith('de') ? 'de-DE' : 'en-GB';
+}
+function cycleDictLang() {
+  const next = dictLang().startsWith('de') ? 'en-GB' : 'de-DE';
+  prefSet('mc_dict_lang', next);
+  if (dictation) { stopDictation(); toggleDictation(); }
+  paintComposer();
+  showToast('Dictation: ' + (next.startsWith('de') ? 'German' : 'English'));
+}
+function stopDictation() {
+  const r = dictation;
+  dictation = null;
+  try { r && r.stop(); } catch (_) {}
+  paintComposer();
+}
+function toggleDictation() {
+  const input = document.getElementById('dv-input');
+  if (dictation) { stopDictation(); return; }
+  if (!SpeechRec) {
+    input?.focus();
+    const mac = /Mac/.test(navigator.platform) && !('ontouchend' in document);
+    showToast(mac ? 'Dictate with macOS: press Fn (🌐) twice, then talk.' : 'Tap the mic on your keyboard to dictate.', {duration: 6000});
+    return;
+  }
+  let rec;
+  try { rec = new SpeechRec(); } catch (_) { showToast('Dictation isn’t available here. Use your keyboard’s mic.'); return; }
+  rec.lang = dictLang();
+  rec.continuous = true;
+  rec.interimResults = true;
+  const base = input.value && !/\s$/.test(input.value) ? input.value + ' ' : input.value;
+  rec.onresult = e => {
+    let text = '';
+    for (let i = 0; i < e.results.length; i++) text += e.results[i][0].transcript;
+    input.value = base + text.replace(/^\s+/, '');
+    input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 220) + 'px';
+    paintComposer();
+  };
+  rec.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed')
+      showToast('No microphone access here. Use your keyboard’s dictation instead.', {duration: 6000});
+    else if (e.error === 'no-speech') showToast('Didn’t catch anything. Tap the mic and try again.');
+  };
+  rec.onend = () => { if (dictation === rec) { dictation = null; paintComposer(); } };
+  try { rec.start(); dictation = rec; } catch (_) { dictation = null; }
+  input.focus();
+  paintComposer();
 }
 
 // ── Init ──
