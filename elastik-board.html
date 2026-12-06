@@ -5206,6 +5206,15 @@ button.dv-bubble:hover { background: color-mix(in srgb, var(--text) 10%, var(--s
 body.dump-mode .bnav-add, body.td-mode .bnav-add { display: none; }
 /* Settings lives on the rail on desktop; the phone drawer keeps its row */
 @media (min-width: 769px) { #settings-btn { display: none !important; } }
+/* On the phone the bottom bar already holds Dump, Next and Deep dive, and
+   Next is today — so the drawer starts straight at the lists. */
+@media (max-width: 768px) {
+  #primary-nav, #smart-lists .sm-item[data-scope="today"] { display: none !important; }
+  /* Breathing room at the foot of the drawer, clear of the home indicator */
+  #drawer-more { min-height: 56px; padding-bottom: 0; }
+  #sidebar:not(.more-open) #drawer-more { margin-bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); }
+  #sidebar.more-open #sidebar-footer { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); }
+}
 #bnav-deep span { white-space: nowrap; }
 #dump-view .dv-box { box-shadow: 0 0 0 1px var(--dv-line), 0 6px 24px rgba(0,0,0,.06); }
 #dump-view .dv-box:focus-within { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, var(--dv-line)), 0 6px 24px rgba(0,0,0,.08); }
