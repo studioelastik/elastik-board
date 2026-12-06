@@ -4948,6 +4948,45 @@ button.now-title:hover { color: color-mix(in srgb, var(--w) 70%, var(--text)); }
 .now-card.now-plan { --w: var(--accent); }
 .now-card.now-plan .now-sub { margin: -4px 0 14px; }
 .td-also { margin-top: 6px; }
+
+/* Next, cleaned: one task you can start, and quiet everything else */
+body.td-mode #th-sort, body.td-mode #th-timer, body.td-mode #tasks-add { display: none !important; }
+body.td-mode .td-time { padding: 0 2px 10px; font-size: 13px; }
+.nx-progress { display: flex; gap: 5px; margin: 0 2px 26px; max-width: 160px; }
+.nx-progress span { flex: 1; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--text) 10%, transparent); }
+.nx-progress span.on { background: var(--accent); }
+.nx-progress span.cur { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+.now-card.nx-hero { background: none; border: none; border-radius: 0; padding: 0 2px 6px; overflow: visible; }
+.now-card.nx-hero::before { display: none; }
+.nx-hero .now-lab { color: var(--text-3); letter-spacing: .06em; }
+.nx-hero .now-title { font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; margin: 8px 0 8px; }
+.nx-hero button.now-title:hover { color: var(--text); opacity: .8; }
+.nx-where { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--text-2); margin-bottom: 22px; }
+.nx-hero .now-acts { gap: 10px; }
+.nx-hero .now-btn { height: 40px; padding: 0 16px; border-radius: 20px; font-size: 14px; }
+.nx-hero .now-btn.ghost { border-color: var(--hairline, var(--border)); }
+.nx-hero .now-btn.solid { --w: var(--accent); background: var(--accent); }
+.now-btn.nx-go { height: 48px; padding: 0 24px; border-radius: 24px; font-size: 16px; gap: 9px; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 28%, transparent); }
+.nx-go .fx-ring { --w: #fff; }
+.nx-go .ring-bg { stroke: rgba(255,255,255,.3); }
+.nx-go .ring-fg { stroke: #fff; }
+.nx-go .js-focus-left { font-variant-numeric: tabular-nums; }
+body.td-mode .td-label { padding: 40px 2px 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+body.td-mode .td-musts .tl-star { display: none; }
+body.td-mode .td-also { margin-top: 18px; }
+body.td-mode .td-close {
+  width: auto; margin: 36px auto 0; padding: 8px 14px; border: none; border-radius: 18px;
+  justify-content: center; font-size: 13px; color: var(--text-3);
+}
+body.td-mode .td-close:hover { color: var(--text); }
+body.td-mode .td-close.late { color: var(--text); background: color-mix(in srgb, #6E6AD8 9%, var(--surface)); }
+body.td-mode .now-card.now-plan, body.td-mode .now-card.now-idle, body.td-mode .now-card.now-rest { margin-top: 4px; }
+@media (max-width: 768px) {
+  .nx-hero .now-title { font-size: 25px; }
+  .nx-hero .now-acts { gap: 8px; }
+  .now-btn.nx-go { height: 46px; padding: 0 20px; font-size: 15px; }
+  .nx-hero .now-btn { height: 40px; }
+}
 .td-also .tl-group-head { color: var(--text-2); font-weight: 500; }
 
 /* Plan the day */
@@ -5136,7 +5175,7 @@ button.dv-bubble:hover { background: color-mix(in srgb, var(--text) 10%, var(--s
 .dv-send { background: var(--text); color: var(--surface); }
 .dv-send:disabled { background: color-mix(in srgb, var(--text) 14%, transparent); cursor: default; }
 .dv-hint { max-width: 680px; margin: 7px auto 0; text-align: center; font-size: 11.5px; color: var(--text-3); }
-body.dump-mode .bnav-add { display: none; }
+body.dump-mode .bnav-add, body.td-mode .bnav-add { display: none; }
 /* Settings lives on the rail on desktop; the phone drawer keeps its row */
 @media (min-width: 769px) { #settings-btn { display: none !important; } }
 #bnav-deep span { white-space: nowrap; }
@@ -14444,16 +14483,16 @@ function renderTodayTop() {
     const w = worldInfo(taskWorld(now));
     const timer = focus && focus.id === now.id;
     const others = nowPool().filter(t => t.id !== now.id).length;
-    card = `<div class="now-card" style="--w:${w.color}">
-      <div class="now-lab"><span class="wd-dot" style="--w:${w.color}"></span>Now · ${esc(w.name)}${isMust(now.id) ? ' · must' : ''}</div>
+    const pos = isMust(now.id) ? musts.filter(t => !isOpen(t)).length + 1 : 0;
+    card = `<div class="now-card nx-hero" style="--w:${w.color}">
+      <div class="now-lab">${pos ? `Must ${pos} of ${musts.length}` : 'Up next'}</div>
       <button type="button" class="now-title" data-a="open">${esc(now.name)}</button>
+      ${listName(now.pid) ? `<div class="nx-where"><span class="wd-dot" style="--w:${w.color}"></span>${esc(listName(now.pid))}</div>` : ''}
       <div class="now-acts">
-        <button type="button" class="now-btn solid" data-a="done">${svgCheck(12, 2)}Done</button>
         ${timer
-          ? `${focusRing(34, 4)}<span class="now-left js-focus-left">${fmtClock(focus.end - Date.now())}</span>
-             <button type="button" class="now-btn ghost" data-a="stop">Stop</button>`
-          : `<button type="button" class="now-btn ghost" data-a="f25">25 min</button>`}
-        <button type="button" class="now-btn ghost" data-a="focus">${FOCUS_SVG}Focus</button>
+          ? `<button type="button" class="now-btn solid nx-go" data-a="focus">${focusRing(20, 3)}<span class="js-focus-left">${fmtClock(focus.end - Date.now())}</span> · Back to it</button>`
+          : `<button type="button" class="now-btn solid nx-go" data-a="start"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6v8.8L10.2 6z" fill="currentColor"/></svg>Start · 25 min</button>`}
+        <button type="button" class="now-btn ghost" data-a="done">${svgCheck(12, 2)}Done</button>
         ${others ? '<button type="button" class="now-btn quiet" data-a="skip">Not now</button>' : ''}
       </div></div>`;
   } else {
@@ -14471,6 +14510,7 @@ function renderTodayTop() {
     if (a === 'open' && now) openDetail(now.id);
     else if (a === 'done' && now) { if (focus && focus.id === now.id) stopFocus(); toggleDone(now.id); }
     else if (a === 'f25' && now) startFocus(now.id, 25);
+    else if (a === 'start' && now) { startFocus(now.id, 25); openFocusMode(); }
     else if (a === 'stop') { stopFocus(); renderTaskList(); }
     else if (a === 'focus') openFocusMode();
     else if (a === 'skip' && now) { nowSkip.push(now.id); renderTaskList(); }
@@ -14481,18 +14521,21 @@ function renderTodayTop() {
   if (dayClosed() || planNeeded()) return wrap;
 
   // The other musts — the one on Now isn't repeated here.
+  if (!musts.length) return wrap;
   const doneN = musts.filter(t => !isOpen(t)).length;
-  const rest = musts.filter(t => t.id !== wrap._nowId);
-  const head = document.createElement('div');
-  head.className = 'td-label';
-  head.innerHTML = `Musts <span class="tl-group-count">${doneN} of 3 done</span>`;
-  wrap.appendChild(head);
-  const box = document.createElement('div');
-  box.className = 'td-musts';
-  rest.forEach(t => box.appendChild(taskRow(t)));
-  if (musts.length < 3)
-    box.insertAdjacentHTML('beforeend', `<div class="td-slot"><span class="td-slot-star">${STAR_SVG}</span>${3 - musts.length === 1 ? 'One free slot' : (3 - musts.length) + ' free slots'}<span class="td-slot-hint">Star a task to fill ${3 - musts.length === 1 ? 'it' : 'one'}</span></div>`);
-  wrap.appendChild(box);
+  wrap.querySelector('.td-time').insertAdjacentHTML('afterend', `<div class="nx-progress" aria-label="${doneN} of ${musts.length} musts done">${
+    musts.map(t => `<span class="${!isOpen(t) ? 'on' : t.id === wrap._nowId ? 'cur' : ''}"></span>`).join('')}</div>`);
+  const rest = musts.filter(t => t.id !== wrap._nowId && isOpen(t));
+  if (rest.length) {
+    const head = document.createElement('div');
+    head.className = 'td-label';
+    head.textContent = 'Then';
+    wrap.appendChild(head);
+    const box = document.createElement('div');
+    box.className = 'td-musts';
+    rest.forEach(t => box.appendChild(taskRow(t)));
+    wrap.appendChild(box);
+  }
   return wrap;
 }
 
@@ -14520,8 +14563,6 @@ function renderTodayList(box, rows, closed) {
   if (dayClosed() || planNeeded()) return;
   const also = rows.filter(t => !isMust(t.id) && t.id !== top._nowId);
   if (also.length) box.appendChild(alsoGroup(also));
-  const doneElse = closed.filter(t => !isMust(t.id));
-  if (doneElse.length) box.appendChild(completedGroup(doneElse));
   box.appendChild(closeDayRow());
 }
 
@@ -14531,7 +14572,7 @@ function closeDayRow() {
   el.type = 'button';
   el.className = 'td-close' + (late ? ' late' : '');
   el.innerHTML = `<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M13.6 10.1A6 6 0 0 1 5.9 2.4a6 6 0 1 0 7.7 7.7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-    <span>Close the day</span><small>Decide what’s left, empty your head</small>`;
+    <span>Close the day</span>`;
   el.onclick = openCloseDay;
   return el;
 }
